@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Walking Pad Calculator – How Much Weight Will You Lose?</title>
+<meta name="description" content="The most dynamic walking pad weight loss calculator. Set your weight, target, steps and weekly plan. See your timeline, red zone warnings, and download a personalised PDF plan.">
+<meta property="og:title" content="Walking Pad Calculator – See Exactly How Much Weight You'll Lose">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://walkingpadcalculator.com">
+<link rel="canonical" href="https://walkingpadcalculator.com">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Walking Pad Weight Loss Calculator","url":"https://walkingpadcalculator.com","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many calories does a walking pad burn?","acceptedAnswer":{"@type":"Answer","text":"A walking pad burns approximately 0.04 kcal per step, scaled to your bodyweight. At 13 stone, 10,000 steps burns roughly 400–500 calories."}},{"@type":"Question","name":"How long does it take to lose weight on a walking pad?","acceptedAnswer":{"@type":"Answer","text":"At 10,000 steps per day with a modest calorie deficit, most people lose around 1lb per week."}},{"@type":"Question","name":"What is the red zone on this calculator?","acceptedAnswer":{"@type":"Answer","text":"The red zone appears when your daily calorie deficit exceeds 1,000 kcal — an unsustainable and potentially harmful level. A 500–750 kcal deficit is the recommended sweet spot."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f2efe8;
+  --card: #ffffff;
+  --dk: #141412;
+  --tx: #141412;
+  --mu: #68675f;
+  --li: #f2efe8;
+  --ac: #294f24;
+  --al: #e4ede3;
+  --gn: #46993c;
+  --rd: #c4512a;
+  --rl: #fdf0eb;
+  --am: #b87820;
+  --aml: #fdf6e8;
+  --bo: #dedad2;
+  --ra: 14px;
+  --belt: #1e1e1c;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);font-size:16px;line-height:1.6}
+
+/* ── NAV ── */
+nav{background:var(--dk);padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:0;z-index:200;border-bottom:1px solid rgba(255,255,255,.06)}
+.logo{font-family:'Instrument Serif',serif;font-size:1.15rem;color:var(--li);text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo-icon{width:28px;height:18px;display:inline-block;position:relative;flex-shrink:0}
+.logo-icon svg{width:100%;height:100%}
+.logo span{color:var(--gn)}
+.ncta{font-size:.8rem;font-weight:600;color:var(--dk);background:var(--gn);padding:8px 18px;border-radius:100px;text-decoration:none;transition:opacity .2s}
+.ncta:hover{opacity:.85}
+
+/* ── BELT ANIMATION ── */
+@keyframes beltMove {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -40; }
+}
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes stepPulse {
+  0%,100%{ opacity:.3; transform:scale(1); }
+  50%    { opacity:.7; transform:scale(1.08); }
+}
+@keyframes walkFloat {
+  0%,100%{ transform:translateY(0px) rotate(-2deg); }
+  50%    { transform:translateY(-6px) rotate(-2deg); }
+}
+@keyframes counterTick {
+  0%{ transform:translateY(0); }
+  10%{ transform:translateY(-100%); }
+  11%{ transform:translateY(100%); }
+  20%{ transform:translateY(0); }
+}
+
+/* ── HERO ── */
+.hero {
+  background:var(--dk);
+  position:relative;
+  overflow:hidden;
+  padding: 72px 28px 80px;
+  min-height:unset;
+  height:auto;
+}
+
+/* Walking pad SVG illustration in background */
+.hero-pad-bg {
+  position:absolute;
+  right:-40px;
+  bottom:-20px;
+  width:520px;
+  opacity:.12;
+  pointer-events:none;
+  animation: walkFloat 4s ease-in-out infinite;
+}
+.hero-pad-right {
+  position:absolute;
+  right:5%;
+  top:50%;
+  transform:translateY(-50%);
+  width:380px;
+  opacity:.22;
+  pointer-events:none;
+}
+@media(max-width:900px){.hero-pad-right{display:none}}
+
+/* Moving belt lines in background */
+.hero-belt-bg {
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:60px;
+  overflow:hidden;
+  opacity:.08;
+}
+
+/* Footprint scatter */
+.footprint-field {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+.fp {
+  position:absolute;
+  opacity:0;
+  animation: stepPulse 3s ease-in-out infinite;
+  font-size:1rem;
+}
+
+.hero-content {
+  position:relative;
+  z-index:2;
+  max-width:600px;
+  animation:fadeUp .7s ease forwards;
+}
+.tag{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gn);background:rgba(70,153,60,.12);border:1px solid rgba(70,153,60,.25);padding:6px 14px;border-radius:100px;margin-bottom:20px}
+.hero h1{font-family:'Instrument Serif',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:400;color:var(--li);line-height:1.1;letter-spacing:-.03em;margin-bottom:16px}
+.hero h1 em{font-style:italic;color:var(--gn)}
+.hero p{font-size:.98rem;color:rgba(242,239,232,.6);max-width:460px;margin-bottom:28px;font-weight:300}
+.hs-row{display:flex;gap:36px;flex-wrap:wrap}
+.hs strong{display:block;font-family:'Instrument Serif',serif;font-size:1.6rem;color:var(--li);line-height:1}
+.hs span{font-size:.7rem;color:rgba(242,239,232,.45);text-transform:uppercase;letter-spacing:.08em}
+
+/* Walking pad illustration for hero (inline SVG) */
+.pad-illustration {
+  position:absolute;
+  right:4%;
+  top:50%;
+  transform:translateY(-50%);
+  width:340px;
+  z-index:1;
+}
+@media(max-width:860px){.pad-illustration{display:none}}
+
+/* belt moving lines */
+.belt-lines {
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:6px;
+  background:repeating-linear-gradient(90deg,rgba(70,153,60,.3) 0,rgba(70,153,60,.3) 20px,transparent 20px,transparent 40px);
+  animation:beltMove 1.2s linear infinite;
+}
+
+/* ── LAYOUT ── */
+.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+.cs{padding:48px 0 0}
+.sl{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);margin-bottom:5px}
+.stt{font-family:'Instrument Serif',serif;font-size:clamp(1.4rem,3vw,2.1rem);font-weight:400;letter-spacing:-.02em;margin-bottom:7px;line-height:1.2}
+.ss{color:var(--mu);font-size:.88rem;margin-bottom:24px;max-width:520px}
+
+/* ── CARD ── */
+.card{background:var(--card);border-radius:var(--ra);box-shadow:0 2px 32px rgba(0,0,0,.08);border:1px solid var(--bo);overflow:hidden;margin-bottom:20px}
+
+/* fitness tracker display style for key numbers */
+.tracker-badge {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--dk);
+  color:var(--gn);
+  font-family:'DM Sans',sans-serif;
+  font-size:.72rem;
+  font-weight:600;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  padding:6px 12px;
+  border-radius:6px;
+  margin-bottom:20px;
+}
+.tracker-dot{width:6px;height:6px;background:var(--gn);border-radius:50%;animation:stepPulse 1.5s ease-in-out infinite}
+
+/* ── TOGGLES ── */
+.togs{padding:14px 28px;border-bottom:1px solid var(--bo);display:flex;gap:20px;flex-wrap:wrap;align-items:center;background:var(--bg)}
+.tg{display:flex;align-items:center;gap:10px}
+.tl{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--mu)}
+.seg{display:flex;background:var(--bo);border-radius:8px;overflow:hidden}
+.seg button{border:none;background:transparent;padding:6px 14px;font-size:.76rem;font-weight:600;cursor:pointer;color:var(--mu);font-family:'DM Sans',sans-serif;transition:background .15s,color .15s}
+.seg button.on{background:var(--ac);color:#fff}
+
+/* ── INPUTS ── */
+.inps{padding:22px 28px;border-bottom:1px solid var(--bo);display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:17px 25px}
+.ig label{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;font-weight:600;color:var(--mu);margin-bottom:8px;text-transform:uppercase;letter-spacing:.07em}
+.ig label strong{font-family:'Instrument Serif',serif;font-size:1rem;color:var(--tx);text-transform:none;letter-spacing:0;font-weight:400}
+input[type=range]{-webkit-appearance:none;width:100%;height:4px;background:var(--bo);border-radius:2px;outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:var(--ac);cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.2);transition:transform .15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2)}
+
+/* ── METRICS — fitness tracker aesthetic ── */
+.mets{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--bo)}
+@media(max-width:620px){.mets{grid-template-columns:repeat(2,1fr)}}
+.mc{padding:18px 20px;border-right:1px solid var(--bo);position:relative;overflow:hidden}
+.mc:last-child{border-right:none}
+.mc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gn),transparent);opacity:0;transition:opacity .3s}
+.mc:hover::after{opacity:1}
+.ml{font-size:.64rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--mu);margin-bottom:3px}
+.mv{font-family:'Instrument Serif',serif;font-size:1.9rem;line-height:1;letter-spacing:-.02em}
+.ms{font-size:.71rem;color:var(--mu);margin-top:2px}
+
+/* ── RED ZONE ── */
+.rz{display:none;padding:13px 22px;background:var(--rl);border-bottom:2px solid var(--rd);align-items:center;gap:12px}
+.rz.on{display:flex}
+.rzt strong{display:block;color:var(--rd);font-size:.86rem;font-weight:600;margin-bottom:1px}
+.rzt span{color:var(--rd);font-size:.78rem;opacity:.85}
+
+/* ── PROJECTIONS ── */
+.projs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--bo)}
+.pj{padding:16px 20px;border-right:1px solid rgba(41,79,36,.12);background:var(--al)}
+.pj:last-child{border-right:none}
+.pjl{font-size:.64rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--ac);margin-bottom:3px;display:flex;align-items:center;gap:5px}
+.pjl::before{content:'';width:5px;height:5px;background:var(--gn);border-radius:50%;display:inline-block}
+.pjv{font-family:'Instrument Serif',serif;font-size:1.55rem;color:var(--ac);line-height:1}
+.pjs{font-size:.7rem;color:var(--ac);opacity:.65;margin-top:2px}
+
+/* ── GOAL ── */
+.goal{padding:15px 22px;background:var(--ac);color:#fff;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--bo)}
+.goal.hide{display:none}
+.goal strong{display:block;font-size:.92rem;font-weight:600}
+.goal span{font-size:.78rem;opacity:.8}
+
+/* ── CHART ── */
+.ch-wrap{padding:22px 28px;border-bottom:1px solid var(--bo)}
+.ch-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.ch-t{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--mu)}
+.leg{display:flex;gap:14px;flex-wrap:wrap}
+.li{display:flex;align-items:center;gap:5px;font-size:.7rem;color:var(--mu)}
+.ld{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+canvas{width:100%;height:210px;display:block}
+
+/* ── PLANNER ── */
+.plan{padding:20px 28px;border-bottom:1px solid var(--bo)}
+.plan h3,.bd h3,.sc h3{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--mu);margin-bottom:5px}
+.psub{font-size:.78rem;color:var(--mu);margin-bottom:14px}
+.dgr{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+@media(max-width:480px){.dgr{grid-template-columns:repeat(4,1fr)}}
+.dc{border:1.5px solid var(--bo);border-radius:10px;padding:9px 5px;text-align:center;cursor:pointer;transition:all .2s;user-select:none;background:var(--bg)}
+.dc .dn{font-size:.66rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);margin-bottom:5px}
+.dc .di{font-size:1.1rem;margin-bottom:3px}
+.dc .dt{font-size:.6rem;font-weight:600;color:var(--mu)}
+.dc[data-t=walk]{border-color:var(--ac);background:var(--al)}
+.dc[data-t=walk] .dn,.dc[data-t=walk] .dt{color:var(--ac)}
+.dc[data-t=run]{border-color:var(--rd);background:var(--rl)}
+.dc[data-t=run] .dn,.dc[data-t=run] .dt{color:var(--rd)}
+.dc[data-t=rest]{opacity:.5}
+.ph{margin-top:10px;font-size:.75rem;color:var(--mu)}
+.ph span{margin-right:14px}
+
+/* ── BREAKDOWN ── */
+.bd{padding:20px 28px;border-bottom:1px solid var(--bo)}
+.bd h3{margin-bottom:13px}
+.bt{width:100%;border-collapse:collapse}
+.bt tr{border-bottom:1px solid var(--bo)}
+.bt tr:last-child{border-bottom:none;font-weight:600}
+.bt td{padding:8px 0;font-size:.84rem}
+.bt td:nth-child(2){font-family:'Instrument Serif',serif;font-size:.95rem;text-align:right;padding-right:12px;width:65px}
+.bt td:nth-child(3){width:100px}
+.bt td:last-child{font-size:.74rem;color:var(--mu)}
+.bw{height:5px;background:var(--bo);border-radius:3px;overflow:hidden}
+.bf{height:100%;background:linear-gradient(90deg,var(--ac),var(--gn));border-radius:3px;transition:width .4s}
+
+/* ── SCENARIOS ── */
+.sc{padding:20px 28px}
+.sc h3{margin-bottom:13px}
+.st2{width:100%;border-collapse:collapse}
+.st2 th{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);text-align:left;padding:0 10px 9px 0;border-bottom:1px solid var(--bo)}
+.st2 td{padding:8px 10px 8px 0;font-size:.84rem;border-bottom:1px solid var(--bo);vertical-align:middle}
+.st2 tr:last-child td{border-bottom:none}
+.st2 tr.cur{background:rgba(70,153,60,.05)}
+.st2 tr.cur td{font-weight:600}
+.badge{display:inline-block;padding:3px 9px;border-radius:100px;font-size:.68rem;font-weight:600}
+.bm{background:#fdeee7;color:var(--rd)}
+.bo2{background:var(--aml);color:var(--am)}
+.bg{background:var(--al);color:var(--ac)}
+.br{background:var(--rl);color:var(--rd);border:1px solid var(--rd)}
+
+/* ── DOWNLOAD ── */
+.dlbar{padding:18px 28px;background:var(--dk);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;border-radius:0 0 var(--ra) var(--ra)}
+.dlbar p{font-size:.86rem;color:rgba(242,239,232,.55);max-width:400px}
+.dlbar p strong{color:var(--li);display:block;margin-bottom:2px}
+.dlbtn{display:flex;align-items:center;gap:8px;background:var(--gn);color:var(--dk);font-weight:600;font-size:.86rem;padding:11px 20px;border-radius:9px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;transition:opacity .2s}
+.dlbtn:hover{opacity:.88}
+
+/* ── HOW IT WORKS — visual cards ── */
+.how-section{padding:64px 0;background:var(--dk);position:relative;overflow:hidden}
+.how-section::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(70,153,60,.03) 0,rgba(70,153,60,.03) 1px,transparent 1px,transparent 80px),repeating-linear-gradient(0deg,rgba(70,153,60,.03) 0,rgba(70,153,60,.03) 1px,transparent 1px,transparent 80px)}
+.how-section .sl{color:var(--gn)}
+.how-section .stt{color:var(--li)}
+.how-section .ss{color:rgba(242,239,232,.55)}
+.steps-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:32px}
+.step-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:24px;position:relative;overflow:hidden}
+.step-card::before{content:attr(data-num);position:absolute;top:-10px;right:14px;font-family:'Instrument Serif',serif;font-size:5rem;color:rgba(70,153,60,.08);line-height:1;pointer-events:none}
+.step-icon{font-size:1.8rem;margin-bottom:12px;display:block}
+.step-card h3{font-family:'Instrument Serif',serif;font-size:1.1rem;font-weight:400;color:var(--li);margin-bottom:8px}
+.step-card p{font-size:.82rem;color:rgba(242,239,232,.5);line-height:1.7}
+
+/* ── CONTENT ── */
+.prose{padding:56px 0}
+.prose+.prose{padding-top:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+@media(max-width:660px){.two{grid-template-columns:1fr}}
+.prose h2{font-family:'Instrument Serif',serif;font-size:clamp(1.35rem,3vw,1.95rem);font-weight:400;letter-spacing:-.02em;line-height:1.2;margin-bottom:13px}
+.prose p{color:var(--mu);margin-bottom:13px;line-height:1.75;font-size:.93rem}
+.prose p:last-child{margin-bottom:0}
+.hb{background:var(--al);border-left:3px solid var(--ac);border-radius:0 8px 8px 0;padding:13px 17px;margin:16px 0}
+.hb p{color:var(--ac)!important;margin:0!important;font-size:.86rem}
+.div{height:1px;background:var(--bo)}
+
+/* ── BELT DIVIDER ── */
+.belt-divider{height:8px;background:var(--dk);position:relative;overflow:hidden}
+.belt-divider::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(70,153,60,.4) 0,rgba(70,153,60,.4) 20px,transparent 20px,transparent 40px);animation:beltMove 1s linear infinite}
+
+/* ── AFFILIATE ── */
+.aff{background:var(--dk);padding:64px 0;color:var(--li);position:relative;overflow:hidden}
+.aff::after{content:'';position:absolute;bottom:0;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,rgba(70,153,60,.35) 0,rgba(70,153,60,.35) 20px,transparent 20px,transparent 40px);animation:beltMove 1.2s linear infinite}
+.aff .sl{color:var(--gn)}
+.aff .stt{color:var(--li)}
+.aff .ss{color:rgba(242,239,232,.55)}
+.pgr{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:16px;margin-top:26px}
+.pc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:var(--ra);padding:22px;transition:background .2s,transform .2s,border-color .2s}
+.pc:hover{background:rgba(255,255,255,.09);transform:translateY(-3px);border-color:rgba(70,153,60,.4)}
+.pb{display:inline-block;font-size:.64rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gn);background:rgba(70,153,60,.12);border:1px solid rgba(70,153,60,.2);padding:4px 10px;border-radius:100px;margin-bottom:10px}
+.pc h3{font-family:'Instrument Serif',serif;font-size:1.1rem;font-weight:400;color:var(--li);margin-bottom:8px;line-height:1.3}
+.pc p{font-size:.8rem;color:rgba(242,239,232,.46);line-height:1.65;margin-bottom:16px}
+.psp{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.ps{font-size:.68rem;font-weight:500;color:rgba(242,239,232,.4);background:rgba(255,255,255,.05);padding:3px 9px;border-radius:100px;border:1px solid rgba(255,255,255,.07)}
+.pp{font-family:'Instrument Serif',serif;font-size:1.4rem;color:var(--li);margin-bottom:13px}
+.pp span{font-family:'DM Sans',sans-serif;font-size:.74rem;color:rgba(242,239,232,.33);margin-left:4px}
+.ab{display:block;text-align:center;background:var(--gn);color:var(--dk);font-weight:600;font-size:.84rem;padding:11px 16px;border-radius:8px;text-decoration:none;transition:opacity .2s}
+.ab:hover{opacity:.88}
+.disc{margin-top:18px;font-size:.72rem;color:rgba(242,239,232,.25);text-align:center}
+
+/* ── WALKING PAD SPEC VISUAL ── */
+.pad-spec-section{padding:64px 0;background:var(--bg)}
+.spec-visual{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media(max-width:660px){.spec-visual{grid-template-columns:1fr}}
+.spec-pad-wrap{display:flex;justify-content:center;align-items:center;padding:32px}
+.spec-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stat-box{background:var(--card);border:1px solid var(--bo);border-radius:12px;padding:18px;position:relative;overflow:hidden}
+.stat-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gn),transparent)}
+.stat-box .stat-num{font-family:'Instrument Serif',serif;font-size:2rem;color:var(--ac);line-height:1;margin-bottom:4px}
+.stat-box .stat-label{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--mu)}
+.stat-box .stat-desc{font-size:.78rem;color:var(--mu);margin-top:4px}
+
+/* ── FAQ ── */
+.faq{padding:56px 0}
+.fl2{max-width:680px}
+.fi{border-bottom:1px solid var(--bo);padding:17px 0}
+.fi:first-child{border-top:1px solid var(--bo)}
+.fq{font-size:.93rem;font-weight:500;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;user-select:none}
+.fq::after{content:'+';font-size:1.25rem;font-weight:300;color:var(--mu);flex-shrink:0;transition:transform .2s}
+.fi.open .fq::after{transform:rotate(45deg)}
+.fa{font-size:.86rem;color:var(--mu);line-height:1.75;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s}
+.fi.open .fa{max-height:300px;padding-top:11px}
+
+/* ── FOOTER ── */
+footer{background:var(--dk);padding:40px 24px;text-align:center;position:relative}
+footer::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:repeating-linear-gradient(90deg,rgba(70,153,60,.3) 0,rgba(70,153,60,.3) 20px,transparent 20px,transparent 40px);animation:beltMove 1.4s linear infinite}
+.flo{font-family:'Instrument Serif',serif;font-size:1.15rem;color:var(--li);margin-bottom:9px;display:flex;align-items:center;justify-content:center;gap:10px}
+.flo span{color:var(--gn)}
+footer p{font-size:.76rem;color:rgba(242,239,232,.28);max-width:440px;margin:0 auto;line-height:1.7}
+
+@media print{
+  nav,.hs-row,.how-section,.aff,.faq,.prose,.div,.belt-divider,.dlbar,.pad-spec-section,footer{display:none!important}
+  .hero{padding:20px 0;background:#fff!important}
+  .hero::before,.tag,.pad-illustration,.belt-lines,.footprint-field{display:none!important}
+  .hero h1,.hero p{color:#18181a!important}
+  .hero-content{max-width:100%}
+  body{background:#fff;font-size:12px}
+  .card{box-shadow:none;border:1px solid #ddd;page-break-inside:avoid}
+  .wrap{padding:0 12px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="logo">
+    <span class="logo-icon">
+      <svg viewBox="0 0 36 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- mini pad silhouette -->
+        <rect x="1" y="8" width="34" height="12" rx="3" fill="rgba(70,153,60,.25)" stroke="rgba(70,153,60,.5)" stroke-width="1.2"/>
+        <rect x="3" y="10" width="30" height="8" rx="2" fill="none" stroke="rgba(70,153,60,.3)" stroke-width=".8"
+              stroke-dasharray="6 4"
+              style="animation:beltMove 1s linear infinite"/>
+        <rect x="10" y="1" width="16" height="8" rx="2" fill="rgba(70,153,60,.15)" stroke="rgba(70,153,60,.4)" stroke-width="1"/>
+        <circle cx="18" cy="5" r="1.5" fill="rgba(70,153,60,.6)"/>
+      </svg>
+    </span>
+    walking<span>pad</span>calculator
+  </a>
+  <a href="#pads" class="ncta">View Walking Pads →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+  <!-- Scattered footprints -->
+  <div class="footprint-field" aria-hidden="true" id="fpField"></div>
+
+  <!-- Moving belt line at bottom -->
+  <div class="belt-lines" aria-hidden="true"></div>
+
+  <!-- Large walking pad SVG illustration -->
+  <div class="pad-illustration" aria-hidden="true">
+    <svg viewBox="0 0 400 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Shadow -->
+      <ellipse cx="200" cy="265" rx="140" ry="12" fill="rgba(0,0,0,.3)"/>
+      <!-- Main body/frame -->
+      <rect x="30" y="140" width="340" height="110" rx="12" fill="#1e1e1c" stroke="rgba(70,153,60,.3)" stroke-width="1.5"/>
+      <!-- Belt surface -->
+      <rect x="38" y="148" width="324" height="94" rx="8" fill="#151513"/>
+      <!-- Belt running lines (animated) -->
+      <line x1="38" y1="165" x2="362" y2="165" stroke="rgba(70,153,60,.15)" stroke-width="1" stroke-dasharray="18 10">
+        <animate attributeName="stroke-dashoffset" from="0" to="-28" dur="1s" repeatCount="indefinite"/>
+      </line>
+      <line x1="38" y1="180" x2="362" y2="180" stroke="rgba(70,153,60,.12)" stroke-width="1" stroke-dasharray="18 10">
+        <animate attributeName="stroke-dashoffset" from="0" to="-28" dur="1s" repeatCount="indefinite"/>
+      </line>
+      <line x1="38" y1="195" x2="362" y2="195" stroke="rgba(70,153,60,.15)" stroke-width="1" stroke-dasharray="18 10">
+        <animate attributeName="stroke-dashoffset" from="0" to="-28" dur="1s" repeatCount="indefinite"/>
+      </line>
+      <line x1="38" y1="210" x2="362" y2="210" stroke="rgba(70,153,60,.12)" stroke-width="1" stroke-dasharray="18 10">
+        <animate attributeName="stroke-dashoffset" from="0" to="-28" dur="1s" repeatCount="indefinite"/>
+      </line>
+      <line x1="38" y1="225" x2="362" y2="225" stroke="rgba(70,153,60,.15)" stroke-width="1" stroke-dasharray="18 10">
+        <animate attributeName="stroke-dashoffset" from="0" to="-28" dur="1s" repeatCount="indefinite"/>
+      </line>
+      <!-- Side rails -->
+      <rect x="30" y="140" width="16" height="110" rx="4" fill="#252522" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+      <rect x="354" y="140" width="16" height="110" rx="4" fill="#252522" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+      <!-- Control console -->
+      <rect x="120" y="60" width="160" height="90" rx="8" fill="#1a1a18" stroke="rgba(70,153,60,.35)" stroke-width="1.5"/>
+      <!-- Console screen -->
+      <rect x="130" y="70" width="140" height="50" rx="4" fill="#0d0d0b" stroke="rgba(70,153,60,.2)" stroke-width="1"/>
+      <!-- Screen glow -->
+      <rect x="132" y="72" width="136" height="46" rx="3" fill="rgba(70,153,60,.04)"/>
+      <!-- Console display text (stylised) -->
+      <text x="165" y="90" fill="rgba(70,153,60,.7)" font-size="9" font-family="monospace" letter-spacing="1">STEPS</text>
+      <text x="152" y="108" fill="rgba(70,153,60,.9)" font-size="16" font-family="monospace" font-weight="bold" letter-spacing="2">10,000</text>
+      <!-- Console buttons -->
+      <circle cx="140" cy="132" r="5" fill="rgba(70,153,60,.3)" stroke="rgba(70,153,60,.5)" stroke-width="1"/>
+      <circle cx="156" cy="132" r="5" fill="rgba(255,255,255,.08)"/>
+      <circle cx="172" cy="132" r="5" fill="rgba(255,255,255,.08)"/>
+      <rect x="220" y="126" width="50" height="12" rx="6" fill="rgba(70,153,60,.2)" stroke="rgba(70,153,60,.4)" stroke-width="1"/>
+      <!-- Handlebars -->
+      <rect x="148" y="10" width="8" height="55" rx="4" fill="#252522" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+      <rect x="244" y="10" width="8" height="55" rx="4" fill="#252522" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+      <rect x="120" y="8" width="160" height="8" rx="4" fill="#252522" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+      <!-- Green accent stripe -->
+      <rect x="38" y="148" width="324" height="3" rx="1" fill="rgba(70,153,60,.4)"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="tracker-badge"><div class="tracker-dot"></div>Live calculator</div>
+    <h1>See <em>exactly</em> how long it takes to hit your goal</h1>
+    <p>Set your weight, target and weekly plan. Your personalised timeline — including red zone warnings — updates live.</p>
+    <div class="hs-row">
+      <div class="hs"><strong>~0.04</strong><span>kcal per step</span></div>
+      <div class="hs"><strong>3,500</strong><span>kcal = 1lb lost</span></div>
+      <div class="hs"><strong>1–2lb</strong><span>safe weekly loss</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- BELT DIVIDER -->
+<div class="belt-divider" aria-hidden="true"></div>
+
+<!-- CALCULATOR -->
+<section class="cs">
+  <div class="wrap">
+    <div class="sl">The Calculator</div>
+    <div class="stt">Your personalised walking pad plan</div>
+    <p class="ss">Adjust any slider — everything updates instantly. Set a target weight to see exactly when you'll get there.</p>
+
+    <div class="card">
+
+      <div class="togs">
+        <div class="tg"><span class="tl">Units</span>
+          <div class="seg" id="uT">
+            <button class="on" onclick="sU('imperial',this)">St / Lbs</button>
+            <button onclick="sU('metric',this)">Kg</button>
+          </div>
+        </div>
+        <div class="tg"><span class="tl">Gender</span>
+          <div class="seg" id="gT">
+            <button class="on" onclick="sG('male',this)">Male</button>
+            <button onclick="sG('female',this)">Female</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="inps">
+        <div class="ig"><label>Daily calories <strong id="lC">1,900 kcal</strong></label><input type="range" id="sC" min="1000" max="3500" step="50" value="1900" oninput="go()"></div>
+        <div class="ig"><label>Daily steps (walking pad) <strong id="lSt">10,000</strong></label><input type="range" id="sSt" min="2000" max="25000" step="500" value="10000" oninput="go()"></div>
+        <div class="ig" id="gS1"><label>Current weight (stone) <strong id="lS1">13</strong></label><input type="range" id="sS1" min="7" max="25" step="1" value="13" oninput="go()"></div>
+        <div class="ig" id="gS2"><label>Current weight (lbs) <strong id="lS2">0 lb</strong></label><input type="range" id="sS2" min="0" max="13" step="1" value="0" oninput="go()"></div>
+        <div class="ig" id="gKg" style="display:none"><label>Current weight (kg) <strong id="lKg">82 kg</strong></label><input type="range" id="sKg" min="40" max="180" step="1" value="82" oninput="go()"></div>
+        <div class="ig" id="gT1"><label>Target weight (stone) <strong id="lT1">11</strong></label><input type="range" id="sT1" min="6" max="24" step="1" value="11" oninput="go()"></div>
+        <div class="ig" id="gT2"><label>Target weight (lbs) <strong id="lT2">0 lb</strong></label><input type="range" id="sT2" min="0" max="13" step="1" value="0" oninput="go()"></div>
+        <div class="ig" id="gTK" style="display:none"><label>Target weight (kg) <strong id="lTK">70 kg</strong></label><input type="range" id="sTK" min="35" max="160" step="1" value="70" oninput="go()"></div>
+        <div class="ig"><label>Height (cm) <strong id="lH">170 cm</strong></label><input type="range" id="sH" min="150" max="200" step="1" value="170" oninput="go()"></div>
+        <div class="ig"><label>Age <strong id="lA">35</strong></label><input type="range" id="sA" min="18" max="80" step="1" value="35" oninput="go()"></div>
+      </div>
+
+      <div class="mets">
+        <div class="mc"><div class="ml">BMR (at rest)</div><div class="mv" id="rB">–</div><div class="ms">kcal doing nothing</div></div>
+        <div class="mc"><div class="ml">Total TDEE</div><div class="mv" id="rT">–</div><div class="ms">kcal to maintain weight</div></div>
+        <div class="mc"><div class="ml">Daily deficit</div><div class="mv" id="rD">–</div><div class="ms" id="rDS">–</div></div>
+        <div class="mc"><div class="ml">Goal in</div><div class="mv" id="rGW">–</div><div class="ms" id="rGD">–</div></div>
+      </div>
+
+      <div class="rz" id="rz">
+        <span style="font-size:1.3rem">⚠️</span>
+        <div class="rzt"><strong>Red zone — this deficit is too aggressive</strong><span id="rzM">A deficit over 1,000 kcal/day causes muscle loss and is unsustainable.</span></div>
+      </div>
+
+      <div class="projs">
+        <div class="pj"><div class="pjl">Weekly loss</div><div class="pjv" id="rWk">–</div><div class="pjs">per week</div></div>
+        <div class="pj"><div class="pjl">Monthly loss</div><div class="pjv" id="rMo">–</div><div class="pjs">per month</div></div>
+        <div class="pj"><div class="pjl">12-week loss</div><div class="pjv" id="r12">–</div><div class="pjs" id="r12S">–</div></div>
+      </div>
+
+      <div class="goal hide" id="gb">
+        <span style="font-size:1.2rem">🎯</span>
+        <div><strong id="gH">–</strong><span id="gS">–</span></div>
+      </div>
+
+      <div class="ch-wrap">
+        <div class="ch-hd">
+          <span class="ch-t">Weight loss timeline — 52 weeks</span>
+          <div class="leg">
+            <div class="li"><div class="ld" style="background:#294f24"></div>Your plan</div>
+            <div class="li"><div class="ld" style="background:#c4512a"></div>Red zone</div>
+            <div class="li"><div class="ld" style="background:#294f24;opacity:.35"></div>Target</div>
+          </div>
+        </div>
+        <canvas id="cv"></canvas>
+      </div>
+
+      <div class="plan">
+        <h3>Weekly activity planner</h3>
+        <p class="psub">Tap each day to cycle: walking pad 🚶 → run day 🏃 → rest 😴. Calorie burn and timeline update automatically.</p>
+        <div class="dgr" id="dgr"></div>
+        <div class="ph"><span>🚶 Walking pad</span><span>🏃 Run (+400 kcal)</span><span>😴 Rest</span></div>
+      </div>
+
+      <div class="bd">
+        <h3>How your TDEE is built up</h3>
+        <table class="bt">
+          <tbody>
+            <tr><td>BMR</td><td id="bB">–</td><td><div class="bw"><div class="bf" id="bBb" style="width:0%"></div></div></td><td>Organs, breathing — zero steps</td></tr>
+            <tr><td>Steps burn</td><td id="bSt">–</td><td><div class="bw"><div class="bf" id="bStb" style="width:0%"></div></div></td><td>~0.04 kcal/step × your weight</td></tr>
+            <tr><td>NEAT</td><td id="bN">–</td><td><div class="bw"><div class="bf" id="bNb" style="width:0%"></div></div></td><td>Fidgeting, posture, daily movement</td></tr>
+            <tr><td>Thermic effect of food</td><td id="bTf">–</td><td><div class="bw"><div class="bf" id="bTfb" style="width:0%"></div></div></td><td>~10% of calories eaten</td></tr>
+            <tr><td>Running (daily avg)</td><td id="bR">–</td><td><div class="bw"><div class="bf" id="bRb" style="width:0%"></div></div></td><td>~400 kcal/run spread across week</td></tr>
+            <tr><td><strong>Total TDEE</strong></td><td id="bTo"><strong>–</strong></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sc">
+        <h3>Scenario comparison</h3>
+        <div style="overflow-x:auto">
+          <table class="st2">
+            <thead><tr><th>Scenario</th><th>Eaten</th><th>TDEE</th><th>Deficit</th><th>Weekly</th><th>Weeks to goal</th><th>Status</th></tr></thead>
+            <tbody id="scB"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="dlbar">
+        <p><strong>Download your personalised plan</strong>Save as PDF — print it, stick it on the fridge, share with your PT.</p>
+        <button class="dlbtn" onclick="window.print()">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 1v9M5 7l3 3 3-3M2 11v2a1 1 0 001 1h10a1 1 0 001-1v-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Download PDF Plan
+        </button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<div class="belt-divider" aria-hidden="true" style="margin-top:56px"></div>
+<section class="how-section">
+  <div class="wrap">
+    <div class="sl">How it works</div>
+    <div class="stt">Step on. Walk. Lose weight.</div>
+    <p class="ss">The science behind why a walking pad at your desk is one of the most effective weight loss tools available right now.</p>
+    <div class="steps-row">
+      <div class="step-card" data-num="1">
+        <span class="step-icon">🚶</span>
+        <h3>Walk while you work</h3>
+        <p>At 2–3.5 km/h you can walk, type, take calls and focus. Most people accumulate 8,000–15,000 steps without a single dedicated workout.</p>
+      </div>
+      <div class="step-card" data-num="2">
+        <span class="step-icon">🔥</span>
+        <h3>Burn 400–600 kcal daily</h3>
+        <p>Each step burns ~0.04 kcal, scaled to your weight. At 10,000 steps that's a meaningful daily deficit — without changing what you eat.</p>
+      </div>
+      <div class="step-card" data-num="3">
+        <span class="step-icon">📉</span>
+        <h3>Watch the weight drop</h3>
+        <p>A consistent daily deficit of 500 kcal means ~1lb lost per week. Slow, steady, and actually sustainable — unlike crash diets.</p>
+      </div>
+      <div class="step-card" data-num="4">
+        <span class="step-icon">🎯</span>
+        <h3>Hit your goal date</h3>
+        <p>The calculator shows exactly which week you'll reach your target weight, so you can plan around it — holidays, events, milestones.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="belt-divider" aria-hidden="true"></div>
+
+<!-- STATS SECTION -->
+<section class="pad-spec-section">
+  <div class="wrap">
+    <div class="spec-visual">
+      <div>
+        <div class="sl">Why walking pads work</div>
+        <div class="stt" style="margin-bottom:16px">The numbers behind the trend</div>
+        <p style="color:var(--mu);font-size:.93rem;line-height:1.75;margin-bottom:14px">Walking pads became the WFH generation's secret weapon for a simple reason: they turn dead time into active time. Eight hours at a desk becomes 8,000+ steps. A 45-minute call becomes 200 calories burned.</p>
+        <p style="color:var(--mu);font-size:.93rem;line-height:1.75">Unlike gym memberships that gather guilt, a walking pad is always there — under your desk, no commute, no changing room, no excuses.</p>
+        <div class="hb" style="margin-top:20px"><p>Google searches for "walking pad with incline" are currently showing BREAKOUT growth — the category is still in its early phase, meaning now is the time to start.</p></div>
+      </div>
+      <div class="spec-stats">
+        <div class="stat-box">
+          <div class="stat-num">0.04</div>
+          <div class="stat-label">kcal per step</div>
+          <div class="stat-desc">Scaled to your exact bodyweight</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">3,500</div>
+          <div class="stat-label">kcal = 1 lb</div>
+          <div class="stat-desc">The fundamental equation of fat loss</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">10k</div>
+          <div class="stat-label">steps/day</div>
+          <div class="stat-desc">Enough to lose ~1lb/week for most people</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">2–4</div>
+          <div class="stat-label">km/h sweet spot</div>
+          <div class="stat-desc">Fast enough to burn, slow enough to type</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="belt-divider" aria-hidden="true"></div>
+
+<!-- AFFILIATE -->
+<section class="aff" id="pads">
+  <div class="wrap">
+    <div class="sl">Recommended</div>
+    <div class="stt">The walking pads worth buying</div>
+    <p class="ss">Researched and curated — the best options at each price point, based on noise level, build quality, and suitability for desk use.</p>
+    <div class="pgr">
+      <div class="pc">
+        <div class="pb">Best overall</div>
+        <h3>WalkingPad A1 Pro</h3>
+        <p>The benchmark for desk walking. Folds flat in seconds, whisper quiet at low speeds, and handles up to 10km/h. The one most people end up buying.</p>
+        <div class="psp"><span class="ps">Max 10 km/h</span><span class="ps">Foldable</span><span class="ps">Up to 100kg</span><span class="ps">App control</span></div>
+        <div class="pp">~£399 <span>on Amazon</span></div>
+        <a href="https://amzn.to/yourlink1" class="ab" rel="nofollow sponsored" target="_blank">View on Amazon →</a>
+      </div>
+      <div class="pc">
+        <div class="pb">Best budget</div>
+        <h3>Urevo 2-in-1 Walking Pad</h3>
+        <p>Surprisingly capable for the price. Stable and quiet in walking mode, with under-desk clearance for most standing desks. Solid entry point.</p>
+        <div class="psp"><span class="ps">Max 6 km/h</span><span class="ps">Foldable</span><span class="ps">Up to 90kg</span><span class="ps">Remote</span></div>
+        <div class="pp">~£199 <span>on Amazon</span></div>
+        <a href="https://amzn.to/yourlink2" class="ab" rel="nofollow sponsored" target="_blank">View on Amazon →</a>
+      </div>
+      <div class="pc">
+        <div class="pb">Best with incline</div>
+        <h3>WalkingPad C2 Incline</h3>
+        <p>Incline walking burns significantly more calories per step. "Walking pad with incline" is a breakout search right now — and this is why.</p>
+        <div class="psp"><span class="ps">5° incline</span><span class="ps">Foldable</span><span class="ps">Up to 110kg</span><span class="ps">App control</span></div>
+        <div class="pp">~£499 <span>on Amazon</span></div>
+        <a href="https://amzn.to/yourlink3" class="ab" rel="nofollow sponsored" target="_blank">View on Amazon →</a>
+      </div>
+    </div>
+    <p class="disc">* Affiliate links — we earn a small commission at no cost to you. We only recommend products we'd actually use.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="wrap">
+    <div class="sl">Common questions</div>
+    <div class="stt">Walking pad weight loss FAQ</div>
+    <div class="fl2" style="margin-top:12px">
+      <div class="fi"><div class="fq">How many calories does a walking pad burn?</div><div class="fa">A walking pad burns approximately 0.04 kcal per step, scaled to your bodyweight. At 13 stone (82kg), 10,000 steps burns roughly 400–500 calories. The calculator uses your exact weight and weekly schedule for a personalised figure.</div></div>
+      <div class="fi"><div class="fq">How long does it take to lose weight on a walking pad?</div><div class="fa">At 10,000 steps per day with a modest calorie deficit, most people lose around 1lb per week. Set your target weight above and the calculator shows exactly when you'll get there — down to the specific week.</div></div>
+      <div class="fi"><div class="fq">What does the red zone mean?</div><div class="fa">The red zone appears when your daily calorie deficit exceeds 1,000 kcal. At that level, weight loss becomes unsustainable — your body breaks down muscle for fuel, energy crashes, and most people quit. A deficit of 500–750 kcal/day is the evidence-based sweet spot for steady, maintainable loss.</div></div>
+      <div class="fi"><div class="fq">Is a walking pad as good as a treadmill for weight loss?</div><div class="fa">For weight loss in practice, a walking pad is often more effective — not because it burns more per session, but because you'll actually use it. Desk-based walking accumulates steps during meetings and calls. Consistency beats intensity every time.</div></div>
+      <div class="fi"><div class="fq">How many steps should I aim for on a walking pad?</div><div class="fa">For noticeable weight loss, aim for 8,000–12,000 steps per day. Use the slider to find the step count that creates the deficit you want without tipping into the red zone.</div></div>
+      <div class="fi"><div class="fq">Do I need to change my diet to lose weight on a walking pad?</div><div class="fa">Not necessarily. At 10,000–15,000 steps per day, many people create a sufficient deficit through activity alone. Check the calculator — if your TDEE already exceeds what you're eating, you're in a deficit without any dietary changes.</div></div>
+      <div class="fi"><div class="fq">What speed should I walk on a walking pad?</div><div class="fa">For desk walking, 2–3.5 km/h is the sweet spot — fast enough to accumulate meaningful steps, slow enough to type and concentrate. For dedicated walking sessions, 4–5 km/h burns noticeably more calories.</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="flo">
+    <svg width="24" height="16" viewBox="0 0 36 22" fill="none"><rect x="1" y="8" width="34" height="12" rx="3" fill="rgba(70,153,60,.2)" stroke="rgba(70,153,60,.4)" stroke-width="1.2"/><rect x="3" y="10" width="30" height="8" rx="2" fill="none" stroke="rgba(70,153,60,.25)" stroke-width=".8" stroke-dasharray="6 4"/><rect x="10" y="1" width="16" height="8" rx="2" fill="rgba(70,153,60,.1)" stroke="rgba(70,153,60,.35)" stroke-width="1"/></svg>
+    walking<span>pad</span>calculator
+  </div>
+  <p>A free tool for people using walking pads to lose weight. Calculations are estimates based on established exercise science, not medical advice. Always consult a GP before making significant changes to your diet or exercise routine.</p>
+</footer>
+
+<script>
+// ── STATE ──────────────────────────────────────────────────────────
+let unit='imperial', gender='male';
+const DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const TY=['walk','run','rest'];
+const IC={walk:'🚶',run:'🏃',rest:'😴'};
+const LB={walk:'Pad day',run:'Run day',rest:'Rest day'};
+let sc=['walk','walk','walk','walk','walk','rest','rest'];
+
+// ── FOOTPRINT SCATTER ──────────────────────────────────────────────
+(function(){
+  const field=document.getElementById('fpField');
+  const fps=['👣','👟','🦶'];
+  for(let i=0;i<12;i++){
+    const fp=document.createElement('div');
+    fp.className='fp';
+    fp.textContent=fps[i%fps.length];
+    fp.style.left=Math.random()*90+'%';
+    fp.style.top=Math.random()*90+'%';
+    fp.style.animationDelay=(Math.random()*4)+'s';
+    fp.style.animationDuration=(2.5+Math.random()*3)+'s';
+    fp.style.fontSize=(0.7+Math.random()*0.8)+'rem';
+    fp.style.transform='rotate('+(Math.random()*40-20)+'deg)';
+    field.appendChild(fp);
+  }
+})();
+
+// ── UTIL ───────────────────────────────────────────────────────────
+const g=id=>document.getElementById(id);
+const f=n=>Math.round(n).toLocaleString();
+function s2k(st,lb){return(st*14+lb)*0.453592}
+function k2s(kg){const t=Math.round(kg/0.453592);return{st:Math.floor(t/14),lb:t%14}}
+function kd(kg){if(unit==='metric')return Math.round(kg)+' kg';const {st,lb}=k2s(kg);return lb>0?`${st}st ${lb}lb`:`${st}st`}
+function ck(){if(unit==='metric')return+g('sKg').value;return s2k(+g('sS1').value,+g('sS2').value)}
+function tk(){if(unit==='metric')return+g('sTK').value;return s2k(+g('sT1').value,+g('sT2').value)}
+function bmr(kg){const h=+g('sH').value,a=+g('sA').value;return gender==='male'?10*kg+6.25*h-5*a+5:10*kg+6.25*h-5*a-161}
+function dlbl(d){if(d>1000)return['red zone','br'];if(d<200)return['very mild','bm'];if(d<400)return['mild','bm'];if(d<600)return['moderate','bo2'];return['good','bg']}
+function wto(dpd,ll){if(dpd<=0||ll<=0)return null;return Math.ceil(ll/((dpd*7)/3500))}
+function din(w){const d=new Date();d.setDate(d.getDate()+w*7);return d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
+
+// ── TOGGLES ────────────────────────────────────────────────────────
+function sU(v,btn){
+  unit=v;
+  document.querySelectorAll('#uT button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  const m=v==='metric';
+  ['gS1','gS2','gT1','gT2'].forEach(id=>g(id).style.display=m?'none':'');
+  ['gKg','gTK'].forEach(id=>g(id).style.display=m?'':'none');
+  if(m){g('sKg').value=Math.round(s2k(+g('sS1').value,+g('sS2').value));g('sTK').value=Math.round(s2k(+g('sT1').value,+g('sT2').value));}
+  else{const {st,lb}=k2s(+g('sKg').value);g('sS1').value=st;g('sS2').value=lb;const t=k2s(+g('sTK').value);g('sT1').value=t.st;g('sT2').value=t.lb;}
+  go();
+}
+function sG(v,btn){gender=v;document.querySelectorAll('#gT button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');go();}
+
+// ── DAY PLANNER ────────────────────────────────────────────────────
+function buildD(){
+  const gr=g('dgr');gr.innerHTML='';
+  DN.forEach((d,i)=>{
+    const c=document.createElement('div');c.className='dc';c.dataset.t=sc[i];
+    c.innerHTML=`<div class="dn">${d}</div><div class="di">${IC[sc[i]]}</div><div class="dt">${LB[sc[i]]}</div>`;
+    c.onclick=()=>{sc[i]=TY[(TY.indexOf(sc[i])+1)%3];buildD();go();};
+    gr.appendChild(c);
+  });
+}
+
+// ── CHART ──────────────────────────────────────────────────────────
+let cvs,cx;
+function initC(){
+  cvs=g('cv');cx=cvs.getContext('2d');
+  const dpr=window.devicePixelRatio||1;
+  cvs.width=(cvs.offsetWidth||800)*dpr;cvs.height=210*dpr;cvs.style.height='210px';
+}
+function drawC(ckg,tkg,def){
+  if(!cx)initC();
+  const W=cvs.width,H=cvs.height,dpr=window.devicePixelRatio||1;
+  cx.clearRect(0,0,W,H);
+  const wks=52,kpw=(def*7)/3500*0.453592;
+  const data=[];for(let w=0;w<=wks;w++)data.push(Math.max(tkg-3,ckg-kpw*w));
+  const pad={t:18*dpr,r:18*dpr,b:30*dpr,l:52*dpr};
+  const pw=W-pad.l-pad.r,ph=H-pad.t-pad.b;
+  const minK=Math.max(tkg-6,Math.min(...data)-1),maxK=ckg+2,kr=maxK-minK;
+  const tx=w=>pad.l+w*(pw/wks),ty=k=>pad.t+(maxK-k)*(ph/kr);
+
+  // bg grid
+  if(def>1000){cx.fillStyle='rgba(196,81,42,.06)';cx.fillRect(pad.l,pad.t,pw,ph);}
+  cx.strokeStyle='rgba(0,0,0,.04)';cx.lineWidth=dpr;
+  for(let w=0;w<=wks;w+=4){cx.beginPath();cx.moveTo(tx(w),pad.t);cx.lineTo(tx(w),pad.t+ph);cx.stroke();}
+
+  // Y labels
+  cx.fillStyle='#aaa';cx.font=`${9*dpr}px DM Sans,sans-serif`;cx.textAlign='right';
+  for(let k=Math.ceil(minK);k<=maxK;k+=Math.max(1,Math.ceil(kr/5))){
+    const y=ty(k);if(y>pad.t&&y<pad.t+ph)cx.fillText(kd(k),pad.l-4*dpr,y+3*dpr);
+  }
+  cx.textAlign='center';cx.fillStyle='#aaa';
+  [0,8,16,24,32,40,52].forEach(w=>cx.fillText('Wk '+w,tx(w),pad.t+ph+18*dpr));
+
+  // Target line
+  if(tkg<ckg){
+    const ty2=ty(tkg);
+    if(ty2>pad.t&&ty2<pad.t+ph){
+      cx.setLineDash([6*dpr,4*dpr]);cx.strokeStyle='rgba(41,79,36,.3)';cx.lineWidth=1.5*dpr;
+      cx.beginPath();cx.moveTo(pad.l,ty2);cx.lineTo(pad.l+pw,ty2);cx.stroke();
+      cx.setLineDash([]);cx.fillStyle='rgba(41,79,36,.55)';cx.textAlign='left';
+      cx.fillText('Target: '+kd(tkg),pad.l+4*dpr,ty2-4*dpr);
+    }
+  }
+
+  // Goal week
+  let gw=null;
+  if(tkg<ckg)for(let w=0;w<=wks;w++)if(data[w]<=tkg+0.1){gw=w;break;}
+
+  // Line
+  cx.setLineDash([]);
+  const lc=def>1000?'#c4512a':'#294f24';
+  cx.strokeStyle=lc;cx.lineWidth=2.5*dpr;cx.lineJoin='round';
+  cx.beginPath();
+  data.forEach((k,w)=>{const x=tx(w),y=ty(Math.max(tkg-1,k));w===0?cx.moveTo(x,y):cx.lineTo(x,y);});
+  cx.stroke();
+
+  // Fill
+  cx.beginPath();
+  data.forEach((k,w)=>{const x=tx(w),y=ty(Math.max(tkg-1,k));w===0?cx.moveTo(x,y):cx.lineTo(x,y);});
+  cx.lineTo(tx(wks),pad.t+ph);cx.lineTo(pad.l,pad.t+ph);cx.closePath();
+  const gr2=cx.createLinearGradient(0,pad.t,0,pad.t+ph);
+  gr2.addColorStop(0,def>1000?'rgba(196,81,42,.13)':'rgba(41,79,36,.1)');
+  gr2.addColorStop(1,'rgba(41,79,36,.01)');
+  cx.fillStyle=gr2;cx.fill();
+
+  // Goal dot
+  if(gw!==null&&gw<=wks){
+    const gx=tx(gw),gy=ty(tkg);
+    cx.beginPath();cx.arc(gx,gy,6*dpr,0,Math.PI*2);cx.fillStyle='#294f24';cx.fill();
+    cx.fillStyle='#294f24';cx.font=`bold ${10*dpr}px DM Sans,sans-serif`;cx.textAlign='center';
+    cx.fillText('🎯',gx,gy-10*dpr);
+  }
+}
+
+// ── MAIN CALC ──────────────────────────────────────────────────────
+function go(){
+  const cals=+g('sC').value,steps=+g('sSt').value;
+  const kg=ck(),tkg=tk();
+  g('lC').textContent=f(cals)+' kcal';g('lSt').textContent=f(steps);
+  g('lH').textContent=g('sH').value+' cm';g('lA').textContent=g('sA').value;
+  if(unit==='imperial'){g('lS1').textContent=g('sS1').value+'st';g('lS2').textContent=g('sS2').value+' lb';g('lT1').textContent=g('sT1').value+'st';g('lT2').textContent=g('sT2').value+' lb';}
+  else{g('lKg').textContent=g('sKg').value+' kg';g('lTK').textContent=g('sTK').value+' kg';}
+
+  const B=Math.round(bmr(kg));
+  const runD=sc.filter(d=>d==='run').length,walkD=sc.filter(d=>d==='walk').length;
+  const sb=Math.round(steps*0.04*(kg/70)*(walkD/7));
+  const neat=Math.round(B*0.09),tef=Math.round(cals*0.10),rb=Math.round(runD*400/7);
+  const tdee=B+sb+neat+tef+rb,def=tdee-cals;
+
+  const toLbs=Math.max(0,(kg-tkg)/0.453592);
+  const lpw=(def*7)/3500,lpm=lpw*4.33,l12=lpw*12;
+  const nkg=Math.max(tkg,kg-l12*0.453592);
+
+  g('rB').textContent=f(B);g('rT').textContent=f(tdee);
+  g('rD').textContent=f(Math.abs(def));g('rDS').textContent=def>0?dlbl(def)[0]:'surplus';
+
+  const dw=lpw<0?'+'+Math.abs(lpw).toFixed(1)+'lb':lpw<0.5?'<½lb':lpw<1?'½lb':Math.round(lpw)+'lb';
+  const dm=lpm<0?'+'+Math.abs(lpm).toFixed(1)+'lb':lpm<1?lpm.toFixed(1)+'lb':Math.round(lpm)+'lb';
+  g('rWk').textContent=dw;g('rMo').textContent=dm;
+  g('r12').textContent=(l12<0?'+':'')+Math.abs(Math.round(l12))+'lb';
+  g('r12S').textContent='landing at '+kd(nkg);
+
+  const gw=wto(def,toLbs);
+  if(gw&&gw<520&&toLbs>0.5){
+    g('rGW').textContent=gw+' wks';g('rGD').textContent=din(gw);
+    g('gb').classList.remove('hide');
+    g('gH').textContent=`You'll reach ${kd(tkg)} in approximately ${gw} weeks`;
+    g('gS').textContent='That\'s around '+din(gw)+' at your current plan';
+  } else {
+    g('rGW').textContent='–';g('rGD').textContent=def<=0?'increase deficit':'set target above';
+    g('gb').classList.add('hide');
+  }
+
+  const rz=g('rz');
+  if(def>1000){rz.classList.add('on');g('rzM').textContent=`Your deficit is ${f(def)} kcal/day. Try eating ${f(cals+(def-750))} kcal, or reduce steps slightly.`;}
+  else rz.classList.remove('on');
+
+  [['bB','bBb',B],['bSt','bStb',sb],['bN','bNb',neat],['bTf','bTfb',tef],['bR','bRb',rb]].forEach(([t,b,v])=>{
+    g(t).textContent=f(v);g(b).style.width=(v/tdee*100)+'%';
+  });
+  g('bTo').innerHTML='<strong>'+f(tdee)+'</strong>';
+
+  const scenarios=[
+    {n:'BMR only (zero steps)',t:B+neat+tef},
+    {n:'10k steps only (no runs)',t:B+Math.round(10000*0.04*(kg/70))+neat+tef},
+    {n:'Your current plan',t:tdee,cur:true},
+    {n:'15k steps + 3 runs/wk',t:B+Math.round(15000*0.04*(kg/70)*5/7)+neat+tef+Math.round(3*400/7)},
+  ];
+  const tb=g('scB');tb.innerHTML='';
+  scenarios.forEach(s=>{
+    const d=s.t-cals,wpw=(d*7)/3500,wg=wto(d,toLbs);
+    const [lbl,cls]=dlbl(Math.max(0,d));
+    const tr=document.createElement('tr');if(s.cur)tr.className='cur';
+    tr.innerHTML=`<td>${s.n}</td><td>${f(cals)}</td><td>${f(s.t)}</td><td>${f(Math.abs(d))}</td><td>${wpw<0.5?'0lb':wpw<1?'½lb':Math.round(wpw)+'lb'}/wk</td><td>${wg&&wg<520?wg+' wks':'–'}</td><td><span class="badge ${cls}">${d<0?'surplus':lbl}</span></td>`;
+    tb.appendChild(tr);
+  });
+
+  drawC(kg,tkg,def);
+}
+
+// ── FAQ ────────────────────────────────────────────────────────────
+document.querySelectorAll('.fi').forEach(item=>{
+  item.querySelector('.fq').addEventListener('click',()=>{
+    const o=item.classList.contains('open');
+    document.querySelectorAll('.fi').forEach(i=>i.classList.remove('open'));
+    if(!o)item.classList.add('open');
+  });
+});
+
+// ── INIT ───────────────────────────────────────────────────────────
+buildD();initC();go();
+window.addEventListener('resize',()=>{initC();go();});
+</script>
+</body>
+</html>

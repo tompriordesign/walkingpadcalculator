@@ -1,0 +1,41 @@
+# Cursor Rules — walkingpadcalculator.com
+
+## Project context
+This is a single-file static website: `public/index.html`.
+Everything — HTML, CSS, and JavaScript — lives in that one file.
+There is no build step, no framework, no npm.
+
+## Code style
+- Vanilla JS only — no libraries, no imports
+- CSS uses custom properties (CSS variables) defined in :root
+- All IDs and class names are short (abbreviated) — keep them that way
+- Inline event handlers (oninput="go()") are intentional — don't refactor to addEventListener unless asked
+- The main calculation function is called `go()` — keep this name
+
+## Design constraints
+- Colour palette is defined in :root — always use CSS variables, never hardcode colours
+- Typography: Instrument Serif (display) + DM Sans (body) — do not change fonts
+- The animated belt dividers between sections are a key brand element — preserve them
+- The walking pad SVG illustration in the hero is hand-crafted — do not replace with an img tag
+
+## Calculator logic
+- BMR uses Mifflin-St Jeor equation (gender-specific)
+- Step burn = steps × 0.04 × (kg / 70) × (walkDays / 7)
+- NEAT = BMR × 0.09
+- TEF = calories × 0.10
+- Running = runDays × 400 / 7 (daily average)
+- Red zone threshold = 1,000 kcal deficit
+- 1 lb = 3,500 kcal | 1 kg = 7,700 kcal
+
+## SEO
+- Keep the <title>, meta description, canonical, og: tags and schema JSON-LD intact
+- Do not remove or rename the FAQPage or WebApplication schema blocks
+
+## Affiliate links
+- There are 3 placeholder affiliate links: amzn.to/yourlink1, yourlink2, yourlink3
+- Replace with real Amazon Associates links when available
+- Always use rel="nofollow sponsored" on affiliate links
+
+## Deployment
+- Push to main → Vercel auto-deploys
+- No build command needed — Vercel serves the `public/` folder directly
