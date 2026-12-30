@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),vm=require('node:vm');
 const {parse,render}=require('./report.cjs');
-const {BlobPreconditionFailedError}=require('@vercel/blob');
+const {BlobNotFoundError,BlobPreconditionFailedError}=require('@vercel/blob');
 const origin='https://www.walkingpadcalculator.com';
 const script=fs.readFileSync('dist/stats.js','utf8');
 const storage=new Map(),sent=[];
@@ -46,10 +46,11 @@ async function testAPI(){
  let html='',version=0,conflict=false;
  const code=fs.readFileSync('api/usage.js','utf8');
  const fake={
-  BlobPreconditionFailedError,
+  BlobNotFoundError,BlobPreconditionFailedError,
+  head:async()=>{if(!html)throw new BlobNotFoundError();return {etag:String(version)}},
   get:async(file,opts)=>{
    assert.equal(file,'walking-report.html');assert.equal(opts.access,'private');assert.equal(opts.useCache,false);
-   return html?{blob:{etag:String(version)},stream:new Response(html).body,statusCode:200}:null;
+   return html?{blob:{etag:'W/"different"'},stream:new Response(html).body,statusCode:200}:null;
   },
   put:async(file,body,opts)=>{
    assert.equal(opts.access,'private');assert.equal(opts.addRandomSuffix,false);

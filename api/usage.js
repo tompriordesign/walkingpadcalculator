@@ -1,6 +1,6 @@
 'use strict';
 // Same-origin, write-only counts. Never store request bodies or log visitor data.
-const {get,put,BlobPreconditionFailedError}=require('@vercel/blob');
+const {get,head,put,BlobNotFoundError,BlobPreconditionFailedError}=require('@vercel/blob');
 const {parse,render}=require('../editorial/report.cjs');
 const events=['calculator',...['first-week','weekly-planner','step-check','space-check']
  .flatMap(file=>['open:'+file,'download:'+file])];
@@ -10,17 +10,27 @@ const ukDay=now=>clock.format(now).split('/').reverse().join('-');
 const report='walking-report.html';
 async function count(index,day) {
  for(let attempt=0;attempt<5;attempt++){
-  const existing=await get(report,{access:'private',useCache:false});
-  if(existing&&(!existing.blob?.etag||existing.statusCode!==200))throw Error('Invalid report response');
+  // Fetch the storage version first. Response ETags from the content CDN can
+  // refer to a compressed representation rather than the stored file.
+  const meta=await head(report).catch(err=>{
+   if(err instanceof BlobNotFoundError)return null;
+   throw err;
+  });
+  const existing=meta?await get(report,{access:'private',useCache:false,headers:{'accept-encoding':'identity'}}):null;
+  if(meta&&(!meta.etag||existing?.statusCode!==200))throw Error('Invalid report response');
   const data=existing?parse(await new Response(existing.stream).text()):{};
+  const etag=meta?.etag;
+  // A retry always reads a fresh version. Accommodate stores returning a
+  // quoted entity tag but expecting the bare value on a conditional PUT.
+  const version=attempt>=2&&etag?etag.replace(/^"(.*)"$/,'$1'):etag;
   const oldest=new Date(Date.parse(day)-89*86400000).toISOString().slice(0,10);
   for(const d of Object.keys(data))if(d<oldest)delete data[d];
   if(!data[day])data[day]=Array(events.length).fill(0);
   data[day][index]++;
   try{
    await put(report,render(data),{
-    access:'private',addRandomSuffix:false,contentType:'text/html; charset=utf-8',
-    ...(existing?{allowOverwrite:true,ifMatch:existing.blob.etag}:{allowOverwrite:false})
+    access:'private',addRandomSuffix:false,cacheControlMaxAge:60,contentType:'text/html; charset=utf-8',
+    ...(existing?{allowOverwrite:true,ifMatch:version}:{allowOverwrite:false})
    });
    return;
   }catch(err){
