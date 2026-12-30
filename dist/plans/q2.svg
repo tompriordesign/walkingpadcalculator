@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pad-diagram" viewBox="0 0 354 190" width="354" height="190" style="display:block;height:auto" role="img" aria-label="Footprint 108.2 by 50 cm, walking belt 90 by 38 cm" focusable="false">
+    <defs>
+      <filter id="pad-plan-1-soft" x="-15%" y="-20%" width="130%" height="155%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.2"/></filter>
+      <linearGradient id="pad-plan-1-case" x2="0" y2="1">
+        <stop stop-color="#616461"/><stop offset=".1" stop-color="#323532"/>
+        <stop offset=".78" stop-color="#323532"/><stop offset="1" stop-color="#141718"/>
+      </linearGradient>
+      <linearGradient id="pad-plan-1-rail" x2="0" y2="1">
+        <stop stop-color="#ffffff" stop-opacity=".36"/><stop offset=".2" stop-color="#616461"/>
+        <stop offset=".75" stop-color="#323532"/><stop offset="1" stop-color="#1b1d1d"/>
+      </linearGradient>
+      <linearGradient id="pad-plan-1-belt" x1="0" y1="0" x2=".35" y2="1">
+        <stop stop-color="#1b1b1b"/><stop offset=".34" stop-color="#303232"/><stop offset="1" stop-color="#1b1d1d"/>
+      </linearGradient>
+      <linearGradient id="pad-plan-1-hood" x1="0" y1=".15" x2="1" y2=".32">
+        <stop stop-color="#1a1c1d"/><stop offset=".07" stop-color="#616461"/><stop offset=".27" stop-color="#323532"/>
+        <stop offset=".89" stop-color="#323532"/><stop offset="1" stop-color="#202221"/>
+      </linearGradient>
+      <pattern id="pad-plan-1-mesh" width="2.8" height="2.8" patternUnits="userSpaceOnUse">
+        <path d="M0 0v2.8 M1.4 0v2.8" stroke="#000" opacity=".42" stroke-width=".6"/>
+        <path d="M.7 0v1.4 M2.1 1.4v1.4" stroke="#fff" opacity=".12" stroke-width=".65"/>
+      </pattern>
+    </defs>
+    <g transform="translate(55.8 33)">
+      <rect x="1" y="5" width="215.4" height="99" rx="7" fill="#152820" opacity=".24" filter="url(#pad-plan-1-soft)"/>
+      <rect width="216.4" height="100" rx="7" fill="url(#pad-plan-1-case)"/>
+      <g transform="">
+    <rect x="3" y="1" width="210.4" height="10" rx="5" fill="url(#pad-plan-1-rail)"/>
+    <path d="M9 3H207.4 M12 10H188.188" fill="none" stroke="#fff" stroke-width=".7" opacity=".26"/>
+    <path d="M9.188000000000002 6H182.188" fill="none" stroke="#171a1a" stroke-width="4.800000000000001" stroke-linecap="round" opacity=".48"/>
+    <path d="M10.188000000000002 6H181.188" fill="none" stroke="#fff" stroke-width="3.3600000000000003" stroke-dasharray="1 2.5" opacity=".17"/>
+    
+    
+  </g><g transform="translate(0 100) scale(1 -1)">
+    <rect x="3" y="1" width="210.4" height="10" rx="5" fill="url(#pad-plan-1-rail)"/>
+    <path d="M9 3H207.4 M12 10H188.188" fill="none" stroke="#fff" stroke-width=".7" opacity=".26"/>
+    <path d="M9.188000000000002 6H182.188" fill="none" stroke="#171a1a" stroke-width="4.800000000000001" stroke-linecap="round" opacity=".48"/>
+    <path d="M10.188000000000002 6H181.188" fill="none" stroke="#fff" stroke-width="3.3600000000000003" stroke-dasharray="1 2.5" opacity=".17"/>
+    
+    
+  </g>
+      <rect x="4.1880000000000015" y="11" width="184" height="78" rx="2" fill="#080b0c"/>
+      <rect x="6.1880000000000015" y="12" width="180" height="76" fill="url(#pad-plan-1-belt)"/>
+      <rect x="6.1880000000000015" y="12" width="180" height="76" fill="url(#pad-plan-1-mesh)"/>
+      <rect x="1" y="11" width="3.1880000000000015" height="78" rx="1.5" fill="url(#pad-plan-1-hood)"/>
+      <rect x="188.188" y="11" width="27.212000000000018" height="78" rx="4" fill="url(#pad-plan-1-hood)"/>
+      <path d="M212.4 15v70" stroke="#fff" opacity=".13"/>
+      <g color="#bf0d47">
+        <g transform="translate(0 119)"><path d="M0 -5v10 M216.4 -5v10 M0 0H75 M141.4 0H216.4" stroke="currentColor" fill="none" stroke-width=".85" opacity=".74"/>
+      <text x="108.2" y="4.8" fill="currentColor" text-anchor="middle" style="font:500 15px 'Helvetica Neue',Arial,sans-serif;letter-spacing:0;text-transform:none">108.2 cm</text></g>
+        <g transform="translate(235.4 100) rotate(-90)"><path d="M0 -5v10 M100 -5v10 M0 0H27.75 M72.25 0H100" stroke="currentColor" fill="none" stroke-width=".85" opacity=".74"/>
+      <text x="50" y="4.8" fill="currentColor" text-anchor="middle" style="font:500 15px 'Helvetica Neue',Arial,sans-serif;letter-spacing:0;text-transform:none">50 cm</text></g>
+      </g>
+    </g>
+  </svg>

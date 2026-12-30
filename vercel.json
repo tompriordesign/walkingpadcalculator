@@ -1,8 +1,7 @@
 {
-  "version": 2,
-  "public": true,
-  "outputDirectory": "public",
-  "routes": [
-    { "src": "/(.*)", "dest": "/index.html" }
-  ]
+  "framework": null,
+  "outputDirectory": "dist",
+  "buildCommand": null,
+  "cleanUrls": true,
+  "trailingSlash": true
 }

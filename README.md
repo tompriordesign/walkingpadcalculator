@@ -1,47 +1,9 @@
-# walkingpadcalculator.com
+# Walking Pad Calculator
 
-A dynamic walking pad weight loss calculator with affiliate monetisation.
+[Walking Pad Calculator](https://www.walkingpadcalculator.com/) is a static site for people walking at home. It includes a steps and distance calculator, eight articles and an optional desk-width comparison. All calculations run locally in the browser.
 
-## Live site
-https://walkingpadcalculator.com
+## Deployment
 
-## Tech stack
-- Single-page static HTML/CSS/JS — no framework, no build step
-- Deployed on Vercel via GitHub (auto-deploys on push to `main`)
+Vercel serves the contents of `dist` at the root of the domain. No build command or third-party scripts are required. Keep the nested article directories intact and serve the supplied sitemap and robots file. The web font licences are in `dist/FONT-LICENSE.txt`.
 
-## Project structure
-```
-/
-├── public/
-│   └── index.html        ← The entire site lives here
-├── vercel.json           ← Vercel deployment config
-└── README.md
-```
-
-## Key features
-- Live BMR/TDEE calculator with sliders (no form submit)
-- Gender + units toggle (imperial/metric)
-- Weekly activity planner (walk / run / rest per day)
-- 52-week weight loss timeline chart (canvas)
-- Red zone warning (deficit > 1,000 kcal/day)
-- Goal date calculator
-- Scenario comparison table
-- PDF download via window.print()
-- Walking pad affiliate section (Amazon Associates)
-- Full SEO: meta tags, canonical, WebApplication + FAQPage schema
-
-## Affiliate links
-Replace the placeholder `amzn.to/yourlink1/2/3` in index.html with real
-Amazon Associates links once approved.
-
-## DNS
-- A record @ → 216.198.79.1 (Vercel)
-- CNAME www → cname.vercel-dns.com
-
-## To deploy
-Just push to main — Vercel picks it up automatically.
-```bash
-git add .
-git commit -m "your message"
-git push
-```
+Test a branch preview before merging into `main`. Check the homepage, the four timing buttons, a direct article URL and the equipment section. Use the previous production deployment for rollback if needed.

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walking Pad Calculator | Steps, distance and walking notes</title>
+<meta name="description" content="How many steps could you take on your next call? Estimate steps and distance, plan a short walk and read about using a walking pad at home.">
+<meta name="theme-color" content="#fff8ee">
+<link rel="canonical" href="https://www.walkingpadcalculator.com/">
+<meta property="og:title" content="Walking Pad Calculator | How long’s your next call?">
+<meta property="og:description" content="Plan a walk, count your steps and read notes on walking at home.">
+<meta property="og:url" content="https://www.walkingpadcalculator.com/"><meta property="og:type" content="website">
+
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Walking Pad Calculator","url":"https://www.walkingpadcalculator.com/","applicationCategory":"LifestyleApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"}}</script>
+<script src="diagram.js" defer></script><script src="models.js" defer></script><script src="app.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will it fit between my desk legs?","acceptedAnswer":{"@type":"Answer","text":"Measure between the feet of your desk at floor level. Mark the full machine footprint with masking tape. Check the manual for extra clearance at the sides and behind you, and keep cables outside the walking area. If you plan to slide it under a sofa, measure the lowest point, including any centre support. Allow room to grip and move the machine."}},{"@type":"Question","name":"Will my desk go high enough?","acceptedAnswer":{"@type":"Answer","text":"Stand in your usual shoes and set your keyboard at a comfortable height. Find out how much further the desk can rise. Compare that with the height of the belt above the floor. The tallest part of the machine may be the motor or rail, so check the deck height with the manufacturer."}},{"@type":"Question","name":"What belt size should I choose?","acceptedAnswer":{"@type":"Answer","text":"A 120 cm machine can have a much shorter walking surface. Mark out two belt sizes on the floor, 90 × 38 cm and 120 × 44 cm. Compare them with your natural stride and stance. If a smaller area feels restrictive, try a longer belt in person before buying."}},{"@type":"Question","name":"Can I work while walking?","acceptedAnswer":{"@type":"Answer","text":"Open yesterday’s calendar. Count the minutes spent listening on calls or reading, then set aside the time you needed for precise mouse work or note-taking. If very little remains, try a walking break between meetings before spending money."}},{"@type":"Question","name":"Will people hear it on calls?","acceptedAnswer":{"@type":"Answer","text":"Motor noise, footfall and floor vibration are different problems. Advertised decibel figures often lack comparable test conditions. Check the seller’s returns and collection charges, then try a recorded test call if you have access to a pad."}},{"@type":"Question","name":"What can a calorie estimate tell me?","acceptedAnswer":{"@type":"Answer","text":"The calorie estimate compares walking with seated computer work. Food intake, activity outside work and changes over time affect body weight. The calculator can help you plan a routine, but it can’t reliably predict a weight or a date."}}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="mark.svg" alt="" width="92" height="68"><span>Walking Pad<br>Calculator</span></a>
+<nav id="nav" aria-label="Main"><a href="#calculator">Calculator</a><a href="#reading">Walking notes</a><a href="#equipment">Pad sizes</a><a href="#about">About</a></nav>
+<button class="menu" data-action="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><i data-i="menu"></i></button>
+</div></header>
+<main id="main">
+<section class="wrap welcome" aria-labelledby="hello">
+ <div class="quick">
+  <h1 id="hello">How long’s your<br>next call?</h1>
+  <div class="durations" role="group" aria-label="Minutes walking on your call">
+   <button data-minutes="15" aria-pressed="false">15 min</button>
+   <button data-minutes="30" aria-pressed="true">30 min</button>
+   <button data-minutes="45" aria-pressed="false">45 min</button>
+   <button data-minutes="60" aria-pressed="false">60 min</button>
+  </div>
+  <p class="premise" id="premise">On a walking pad, that’s about</p>
+  <output id="callSteps" aria-live="polite" aria-atomic="true">2,000 steps</output>
+  <p id="callPace">At 2.4 km/h with a 60 cm step.</p>
+  <details class="adjust"><summary>Adjust pace and step length</summary>
+   <label for="callSpeed">Speed <b id="speedText">2.4 km/h</b></label>
+   <input type="range" id="callSpeed" min="2" max="6" step=".1" value="2.4">
+   <label for="callLength">Step length <b id="lengthText">60 cm</b></label>
+   <input type="range" id="callLength" min="30" max="100" value="60">
+   <a href="#steps">Use a different number of minutes</a>
+  </details>
+ </div>
+ <img class="window" src="window.webp" alt="A woman strolls on a walking pad by the window, keeping a sleepy dog company." width="1402" height="1122" fetchpriority="high">
+</section>
+<section id="about" aria-labelledby="about-title"><svg class="wave" viewBox="0 0 1440 34" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0,16 Q52,-3 144,7 T301,9 C410,-5 487,29 573,17 Q628,9 682,17 T806,19 Q907,0 988,17 T1130,22 Q1190,15 1256,20 T1360,15 T1440,9 V34 H0Z"/></svg>
+ <div class="wrap letter">
+  <div>
+   <h2 id="about-title">Hi, I’m Tom.</h2>
+   <p>A walking pad’s been a real help to me and a few of my friends. So I made a place for the questions you find yourself asking once you’ve got one.</p>
+   <p>Can the whole team hear my feet? How far did I get during that call? And does a ten-minute walk count? <em>(It does.)</em></p>
+  </div>
+  <i class="spot dog" aria-hidden="true"></i>
+ </div><svg class="wave" viewBox="0 0 1440 34" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0,16 Q52,-3 144,7 T301,9 C410,-5 487,29 573,17 Q628,9 682,17 T806,19 Q907,0 988,17 T1130,22 Q1190,15 1256,20 T1360,15 T1440,9 V34 H0Z"/></svg>
+</section>
+<div class="wrap">
+<!-- start guides -->
+<section id="reading" aria-labelledby="reading-title"><h2 id="reading-title">Walking notes</h2><ul class="journal"><li><a href="guides/ten-minute-walking-pad-routine/"><i aria-hidden="true" class="spot tea"></i><strong>A little walk before the second cup of tea</strong><em>A ten-minute walk, a few favourite songs and no steps to make up tomorrow.</em></a></li>
+<li><a href="guides/walking-pad-during-work-calls/"><i aria-hidden="true" class="spot headphones"></i><strong>Which calls can you walk through?</strong><em>When a quick chat turns into a spreadsheet, it might be time to sit down.</em></a></li>
+<li><a href="guides/walking-pad-noise-on-calls/"><i aria-hidden="true" class="spot shoes"></i><strong>Can everyone hear my feet?</strong><em>A quick sound check with someone who’ll tell you the truth.</em></a></li></ul></section>
+<!-- end guides -->
+<section id="calculator" class="feature">
+ <span id="ten" class="sr"></span><span id="steps" class="sr"></span><span id="cost" class="sr"></span>
+ <div class="calc-title">
+  <h2>Plan a walk</h2>
+  <div class="tabs" id="modes" role="group" aria-label="Calculator result">
+   <button data-mode="steps" aria-pressed="true">Steps</button><button data-mode="kcal" aria-pressed="false">Calories</button><button data-mode="cost" aria-pressed="false">Cost per use</button>
+  </div>
+ </div>
+ <div class="instrument">
+  <div class="results">
+   <div id="out" role="status" aria-live="polite" aria-atomic="true"></div>
+   <p class="fine" id="caution"></p>
+   <!-- step article --><a class="link" id="stepNote" href="guides/walking-pad-steps-in-30-minutes/">How many steps in 30 minutes on a walking pad?</a>
+   <div class="calcfoot"><button class="link" data-action="math">How it works</button><button class="link" data-action="print">Print plan</button><button class="link" id="shareWalk" data-action="share">Invite a friend</button></div>
+  </div>
+  <div class="settings">
+   <div class="ranges" id="ranges"></div>
+   <details class="advanced" id="advanced"><summary>Daily goal &amp; other steps<i data-i="plus"></i></summary><div id="extra"></div></details>
+   <button data-action="reset" class="reset" title="Reset calculator"><i data-i="reset"></i>Reset calculator</button>
+  </div>
+ </div>
+ <div id="printinfo"></div>
+</section>
+</div>
+<details id="equipment">
+<summary class="wrap"><span>Pad sizes and storage</span><i data-i="plus"></i></summary>
+<section id="dimensions" aria-labelledby="lead">
+ <div class="wrap console">
+  <div class="question">
+   <h2 id="lead">Will it fit under<br> your desk?</h2>
+   <p>Measure between your desk feet at floor level. See how much room you’d have on either side of the pad.</p>
+  </div>
+  <div class="checkdesk">
+   <form id="checkWidth">
+    <label for="desk">Gap between desk feet</label>
+    <div class="deskrow">
+     <div class="measure-input"><input id="desk" aria-label="Gap between desk feet in centimetres" required type="number" inputmode="decimal" min="0.1" max="1000" step="0.1" placeholder="e.g. 60"><span>cm</span></div>
+     <button class="btn primary" type="submit">Check width</button>
+    </div>
+   </form>
+   <div id="fitResult" aria-live="polite" aria-atomic="true"></div>
+   <a class="link" href="#compare" id="seeWidths">See all six widths</a>
+  </div>
+  <figure class="blueprint">
+   <div class="drawing-nav">
+    <label class="choose-model"><span class="sr">View a model</span><select id="whichPad"></select><i data-i="chevron"></i></label>
+    <div id="angles" role="group" aria-label="Dimensions to show">
+     <button data-view="footprint" aria-pressed="true">Footprint</button>
+     <button data-view="belt" aria-pressed="false">Walking belt</button>
+     <button data-view="storage" aria-pressed="false">Storage</button>
+    </div>
+   </div>
+   <div id="drawing"></div>
+   <figcaption id="drawing-info" aria-live="polite" aria-atomic="true"></figcaption>
+  </figure>
+ </div>
+</section>
+<div class="wrap">
+<section class="report" id="compare">
+<div class="reportintro"><h2>Widths, weights and belt sizes</h2><button data-action="find" class="link">Check your space</button></div>
+<p class="note">These measurements come from the manufacturers. I haven’t tested the six pads in person. <button class="link" data-action="method">How the comparison works</button></p>
+<div class="tools">
+<div class="filters" role="group" aria-label="Filter models"><button aria-pressed="true" data-filter="all">All six</button><button aria-pressed="false" data-filter="fold">Folding</button><button aria-pressed="false" data-filter="hill">Incline</button></div>
+<label class="sort"><span>Sort by</span><select id="sort"><option value="width">Narrowest first</option><option value="length">Longest belt</option><option value="weight">Lightest first</option><option value="load">Highest capacity</option></select><i data-i="chevron"></i></label></div>
+<div id="activeWidth" hidden></div>
+<div id="cards"></div>
+<p class="source">The plan views above share one scale. Dimensions come from each UK listing. Casing details are illustrative. </p>
+</section>
+<!-- start equipment guides -->
+<section id="more"><h2>A few practical questions</h2><ul class="readlist"><li><a href="guides/walking-pad-under-sofa/"><span>Storage</span><strong>Will a walking pad fit under my sofa or bed?</strong><em>Check six storage sizes and make a cardboard template for the tightest gap.</em></a></li>
+<li><a href="guides/walking-pad-cost-per-use/"><span>Cost per use</span><strong>How often would you use a walking pad?</strong><em>See how the cost per walk changes with your routine.</em></a></li>
+<li><a href="guides/walkingpad-c2-vs-a1-pro/"><span>Model comparison</span><strong>WalkingPad C2 vs A1 Pro</strong><em>What a gap of 54 cm means for two folding pads.</em></a></li>
+<li><a href="guides/walking-pads-under-200/"><span>Belt size</span><strong>DeerRun Q2 Urban vs Q1 Classic Pro</strong><em>The Q1 gives you 17% more belt area. The Q2 is 3.6 kg lighter to move.</em></a></li></ul></section>
+<!-- end equipment guides -->
+<section id="guide">
+<div class="sectionline"><span>Space and storage</span><button class="link" data-action="find">Check your measurements</button></div>
+<div class="guidegrid"><div><h2>Around the house</h2>
+<p class="standfirst">With 13 cm of clearance under a sofa, the <button class="inline" data-action="model" data-id="c2">WalkingPad C2</button> has just 5 mm to spare at full length. Fold it in half and it’s 6 mm too tall.</p>
+<div class="faq">
+<details open><summary>Will it fit between my desk legs?<i data-i="plus"></i></summary><p>Measure between the feet of your desk at floor level. Mark the full machine footprint with masking tape. Check the manual for extra clearance at the sides and behind you, and keep cables outside the walking area.</p><p>If you plan to slide it under a sofa, measure the lowest point, including any centre support. Allow room to grip and move the machine.</p></details>
+<details><summary>Will my desk go high enough?<i data-i="plus"></i></summary><p>Stand in your usual shoes and set your keyboard at a comfortable height. Find out how much further the desk can rise. Compare that with the height of the belt above the floor. The tallest part of the machine may be the motor or rail, so check the deck height with the manufacturer.</p></details>
+<details><summary>What belt size should I choose?<i data-i="plus"></i></summary><p>A 120 cm machine can have a much shorter walking surface. Mark out two belt sizes on the floor, 90 × 38 cm and 120 × 44 cm. Compare them with your natural stride and stance. If a smaller area feels restrictive, try a longer belt in person before buying.</p></details>
+<details><summary>Can I work while walking?<i data-i="plus"></i></summary><p>Open yesterday’s calendar. Count the minutes spent listening on calls or reading, then set aside the time you needed for precise mouse work or note-taking. If very little remains, try a walking break between meetings before spending money.</p></details>
+<details><summary>Will people hear it on calls?<i data-i="plus"></i></summary><p>Motor noise, footfall and floor vibration are different problems. Advertised decibel figures often lack comparable test conditions. Check the seller’s returns and collection charges, then try a recorded test call if you have access to a pad.</p></details>
+<details><summary>What can a calorie estimate tell me?<i data-i="plus"></i></summary><p>The calorie estimate compares walking with seated computer work. Food intake, activity outside work and changes over time affect body weight. The calculator can help you plan a routine, but it can’t reliably predict a weight or a date.</p></details>
+</div></div>
+<figure class="guidepic"><img src="clearance.svg" width="540" height="410" loading="lazy" alt="WalkingPad C2 below a 13 cm gap. At full length, 144.5 cm by 12.5 cm high, it has 5 mm spare. Folded, 82.5 cm by 13.6 cm high, it is 6 mm too tall.">
+<figcaption>Both side views use the same scale. Measure beneath the centre of the sofa as well as the front edge. A support can reduce the gap.</figcaption></figure></div></section>
+</div>
+</details>
+</main>
+<footer><div class="wrap"><div class="footlinks">
+<a class="brand" href="#top"><img src="mark.svg" alt="" width="92" height="68"><span>Walking Pad<br>Calculator</span></a>
+<button data-action="method">Sources &amp; method</button><button data-action="privacy">Privacy</button><a href="#top">Back to top</a></div>
+<p>Made by Tom. Your measurements stay in this tab.</p></div></footer>
+<aside id="tray" hidden aria-label="Compare selected models"></aside>
+<dialog id="modal" aria-labelledby="dialogTitle"><div id="dialogBody"></div></dialog>
+<div id="sheetPrint" aria-hidden="true"></div>
+<noscript>Enable JavaScript to use the calculator, model comparison and finder. You can read all the notes without it.</noscript>
+</body></html>

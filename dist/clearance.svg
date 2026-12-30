@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="540" height="410" viewBox="0 0 540 410" role="img" aria-labelledby="title desc">
+<title id="title">WalkingPad C2 under a sofa with a 13 cm gap</title>
+<desc id="desc">Open, the machine measures 144.5 cm long and 12.5 cm high, leaving 5 mm above it. Folded, it measures 82.5 cm long and 13.6 cm high, 6 mm too tall for the gap.</desc>
+<style>
+text { font-family: -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif; fill:#5a142e }
+.name { font-size:23px; font-weight:700; letter-spacing:-.8px }
+.result { font-size:20px; font-weight:600; letter-spacing:-.4px }
+.dim { font-family:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace; font-size:18px; letter-spacing:-.65px }
+.hint { font-size:17px; font-weight:500; fill:#164bcc }
+.edge { stroke:#5a142e; stroke-linejoin:round; stroke-width:1 }
+.rule { stroke:#5a142e; stroke-width:1; fill:none }
+.ext { stroke:#73777b; stroke-width:.8; fill:none }
+</style>
+<defs>
+  <linearGradient id="case" x2="0" y2="1">
+    <stop stop-color="#edeff0"/><stop offset=".18" stop-color="#ffffff"/><stop offset=".63" stop-color="#d9dde1"/><stop offset="1" stop-color="#a8afb4"/>
+  </linearGradient>
+  <linearGradient id="deck" x2="0" y2="1">
+    <stop stop-color="#f9fafb"/><stop offset=".7" stop-color="#e3e6e8"/><stop offset="1" stop-color="#b3b9bd"/>
+  </linearGradient>
+  <pattern id="hatch" patternUnits="userSpaceOnUse" width="5.5" height="5.5">
+    <path d="M-1 1L1-1M0 5.5L5.5 0M4.5 6.5L6.5 4.5" stroke="#555e64" stroke-width=".8"/>
+  </pattern>
+  <pattern id="tread" patternUnits="userSpaceOnUse" width="3.5" height="6">
+    <path d="M2 0v6" stroke="#64696e" stroke-width=".75"/>
+  </pattern>
+  <linearGradient id="shade" x2="0" y2="1">
+    <stop stop-color="#5a142e" stop-opacity=".16"/><stop offset="1" stop-color="#5a142e" stop-opacity="0"/>
+  </linearGradient>
+  <g id="floor">
+    <path d="M0 0H513" class="rule"/>
+    <path d="M0 1h513v6H0z" fill="url(#hatch)" opacity=".32"/>
+  </g>
+  <g id="gap">
+    <text x="0" y="-10" class="hint">13 cm clearance</text>
+    <path d="M0 0H513" stroke="#164bcc" stroke-width="1.5" stroke-dasharray="7 4"/>
+  </g>
+  <g id="bolt">
+    <circle r="2.25" fill="#fdfdfd" stroke="#41474b" stroke-width=".9"/>
+    <path d="M-1 1L1-1" class="rule"/>
+  </g>
+  <g id="tail">
+    <path d="M7 0H173.6v15H7C-2 15-2 0 7 0Z" fill="#25292d"/>
+    <path d="M8 0H173.6v4H8z" fill="url(#tread)"/>
+    <path d="M7 4H173.1v10.5H7C-.8 14.5-.8 4 7 4Z" class="edge" fill="url(#deck)"/>
+    <path d="M16 5v9M25 12h138" stroke="#858b91" stroke-width=".8"/>
+    <use xlink:href="#bolt" x="8.5" y="9.5"/>
+  </g>
+  <g id="front">
+    <path d="M0 -20H176v15H0z" fill="#25292d"/>
+    <path d="M0 -20H176v4H0z" fill="url(#tread)"/>
+    <path d="M.5 -16H175v10.5H.5z" class="edge" fill="url(#deck)"/>
+    <path d="M11 -8H162" class="ext"/>
+    <path d="M172.5 -6v-13q0-15.5 15.5-15.5h32q10.5 0 10.5 10.5v10q0 10-10 10h-44q-4 0-4-2Z" class="edge" fill="url(#case)"/>
+    <path d="M173 -19H230M177 -17v12" class="ext"/>
+    <path d="M183 -15h24v6h-24z" fill="url(#hatch)" stroke="#697077" stroke-width=".5"/>
+    <use xlink:href="#bolt" x="217" y="-12"/>
+    <path d="M185 -4h14l-1.5 4h-11Z" fill="#5a142e"/>
+    <circle cx="220" cy="-4" r="4" fill="#5a142e"/>
+    <circle cx="220" cy="-4" r="1.7" fill="#949aa0"/>
+  </g>
+  <path id="foot" d="M0 -5h12l-1 5H1Z" fill="#24272b"/>
+  <g id="dimstart" fill="#5a142e"><path d="M0 0l7-2v4z"/></g>
+</defs>
+<!-- 2.8 SVG units per cm, both elevations share a common origin. -->
+<g transform="translate(14 136)">
+  <text class="name" y="-101">Open</text><text class="result" x="513" y="-101" text-anchor="end">5 mm spare</text>
+  <use xlink:href="#floor"/>
+  <path d="M2 0h402v6H2z" fill="url(#shade)"/>
+  <use xlink:href="#tail" y="-20"/>
+  <use xlink:href="#front" x="173.6"/>
+  <use xlink:href="#foot" x="17"/><use xlink:href="#foot" x="167.6"/>
+  <circle cx="173.6" cy="-10.5" r="5" fill="#ccd1d6" class="edge"/>
+  <use xlink:href="#bolt" x="173.6" y="-10.5"/>
+  <use xlink:href="#gap" y="-36.4"/>
+  <path d="M0 -4V39M404.6 -4V39" class="ext"/>
+  <path d="M0 32H152M252.6 32H404.6M420 -35V0" class="rule"/>
+  <use xlink:href="#dimstart" y="32"/><use xlink:href="#dimstart" transform="translate(404.6 32) rotate(180)"/>
+  <use xlink:href="#dimstart" transform="translate(420 -35) rotate(90)"/><use xlink:href="#dimstart" transform="translate(420 0) rotate(-90)"/>
+  <path d="M402 -35H427" class="ext"/>
+  <text class="dim" x="202.3" y="38" text-anchor="middle">144.5 cm</text>
+  <text class="dim" x="431" y="-11.5">12.5 cm</text>
+</g>
+<g transform="translate(14 341)">
+  <text class="name" y="-101">Folded</text><text class="result" x="513" y="-101" text-anchor="end">6 mm too tall</text>
+  <use xlink:href="#floor"/>
+  <path d="M2 0h229v6H2z" fill="url(#shade)"/>
+  <use xlink:href="#front"/>
+  <use xlink:href="#foot" x="7"/>
+  <use xlink:href="#tail" transform="translate(173.6 -23.08) rotate(180)"/>
+  <path d="M.5 -10q0 4 4 4h3v-31.58h-3q-4 0-4 4Z" class="edge" fill="url(#case)"/>
+  <use xlink:href="#bolt" x="4.1" y="-10.5"/><use xlink:href="#bolt" x="4.1" y="-32.58"/>
+  <use xlink:href="#gap" y="-36.4"/>
+  <path d="M0 -4V39M231 -4V39M162 -38.08H253" class="ext"/>
+  <path d="M0 32H70M161 32H231M246 -38.08V0" class="rule"/>
+  <use xlink:href="#dimstart" y="32"/><use xlink:href="#dimstart" transform="translate(231 32) rotate(180)"/>
+  <use xlink:href="#dimstart" transform="translate(246 -38.08) rotate(90)"/><use xlink:href="#dimstart" transform="translate(246 0) rotate(-90)"/>
+  <text class="dim" x="115.5" y="38" text-anchor="middle">82.5 cm</text>
+  <text class="dim" x="257" y="-13">13.6 cm</text>
+</g>
+</svg>

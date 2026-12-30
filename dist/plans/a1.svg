@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pad-diagram" viewBox="0 0 354 190" width="354" height="190" style="display:block;height:auto" role="img" aria-label="Footprint 143.2 by 54.7 cm, walking belt 120 by 41.5 cm" focusable="false">
+    <defs>
+      <filter id="pad-plan-4-soft" x="-15%" y="-20%" width="130%" height="155%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.2"/></filter>
+      <linearGradient id="pad-plan-4-case" x2="0" y2="1">
+        <stop stop-color="#737779"/><stop offset=".1" stop-color="#3b3e40"/>
+        <stop offset=".78" stop-color="#3b3e40"/><stop offset="1" stop-color="#141718"/>
+      </linearGradient>
+      <linearGradient id="pad-plan-4-rail" x2="0" y2="1">
+        <stop stop-color="#ffffff" stop-opacity=".36"/><stop offset=".2" stop-color="#737779"/>
+        <stop offset=".75" stop-color="#3b3e40"/><stop offset="1" stop-color="#1b1d1d"/>
+      </linearGradient>
+      <linearGradient id="pad-plan-4-belt" x1="0" y1="0" x2=".35" y2="1">
+        <stop stop-color="#1b1b1b"/><stop offset=".34" stop-color="#303232"/><stop offset="1" stop-color="#1b1d1d"/>
+      </linearGradient>
+      <linearGradient id="pad-plan-4-hood" x1="0" y1=".15" x2="1" y2=".32">
+        <stop stop-color="#1a1c1d"/><stop offset=".07" stop-color="#737779"/><stop offset=".27" stop-color="#3b3e40"/>
+        <stop offset=".89" stop-color="#3b3e40"/><stop offset="1" stop-color="#202221"/>
+      </linearGradient>
+      <pattern id="pad-plan-4-mesh" width="2.8" height="2.8" patternUnits="userSpaceOnUse">
+        <path d="M0 0v2.8 M1.4 0v2.8" stroke="#000" opacity=".42" stroke-width=".6"/>
+        <path d="M.7 0v1.4 M2.1 1.4v1.4" stroke="#fff" opacity=".12" stroke-width=".65"/>
+      </pattern>
+    </defs>
+    <g transform="translate(20.80000000000001 28.299999999999997)">
+      <rect x="1" y="5" width="285.4" height="108.4" rx="7" fill="#152820" opacity=".24" filter="url(#pad-plan-4-soft)"/>
+      <rect width="286.4" height="109.4" rx="7" fill="url(#pad-plan-4-case)"/>
+      <g transform="">
+    <rect x="3" y="1" width="280.4" height="11.200000000000003" rx="5.600000000000001" fill="url(#pad-plan-4-rail)"/>
+    <path d="M9 3H277.4 M12 11.200000000000003H249.888" fill="none" stroke="#fff" stroke-width=".7" opacity=".26"/>
+    <path d="M10.887999999999996 6.600000000000001H243.888" fill="none" stroke="#171a1a" stroke-width="5.280000000000001" stroke-linecap="round" opacity=".48"/>
+    <path d="M11.887999999999996 6.600000000000001H242.888" fill="none" stroke="#fff" stroke-width="3.696000000000001" stroke-dasharray="1 2.5" opacity=".17"/>
+    <path d="M143.2 0v13.200000000000003" stroke="#151718" stroke-width="2"/><path d="M144.6 1v11.200000000000003" stroke="white" opacity=".35"/>
+    
+  </g><g transform="translate(0 109.4) scale(1 -1)">
+    <rect x="3" y="1" width="280.4" height="11.200000000000003" rx="5.600000000000001" fill="url(#pad-plan-4-rail)"/>
+    <path d="M9 3H277.4 M12 11.200000000000003H249.888" fill="none" stroke="#fff" stroke-width=".7" opacity=".26"/>
+    <path d="M10.887999999999996 6.600000000000001H243.888" fill="none" stroke="#171a1a" stroke-width="5.280000000000001" stroke-linecap="round" opacity=".48"/>
+    <path d="M11.887999999999996 6.600000000000001H242.888" fill="none" stroke="#fff" stroke-width="3.696000000000001" stroke-dasharray="1 2.5" opacity=".17"/>
+    <path d="M143.2 0v13.200000000000003" stroke="#151718" stroke-width="2"/><path d="M144.6 1v11.200000000000003" stroke="white" opacity=".35"/>
+    
+  </g>
+      <rect x="5.887999999999996" y="12.200000000000003" width="244" height="85" rx="2" fill="#080b0c"/>
+      <rect x="7.887999999999996" y="13.200000000000003" width="240" height="83" fill="url(#pad-plan-4-belt)"/>
+      <rect x="7.887999999999996" y="13.200000000000003" width="240" height="83" fill="url(#pad-plan-4-mesh)"/>
+      <rect x="1" y="12.200000000000003" width="4.887999999999996" height="85" rx="1.5" fill="url(#pad-plan-4-hood)"/>
+      <rect x="249.888" y="12.200000000000003" width="35.51199999999997" height="85" rx="4" fill="url(#pad-plan-4-hood)"/>
+      <path d="M282.4 16.200000000000003v77" stroke="#fff" opacity=".13"/>
+      <g color="#bf0d47">
+        <g transform="translate(0 128.4)"><path d="M0 -5v10 M286.4 -5v10 M0 0H109.99999999999999 M176.39999999999998 0H286.4" stroke="currentColor" fill="none" stroke-width=".85" opacity=".74"/>
+      <text x="143.2" y="4.8" fill="currentColor" text-anchor="middle" style="font:500 15px 'Helvetica Neue',Arial,sans-serif;letter-spacing:0;text-transform:none">143.2 cm</text></g>
+        <g transform="translate(305.4 109.4) rotate(-90)"><path d="M0 -5v10 M109.4 -5v10 M0 0H25.150000000000002 M84.25 0H109.4" stroke="currentColor" fill="none" stroke-width=".85" opacity=".74"/>
+      <text x="54.7" y="4.8" fill="currentColor" text-anchor="middle" style="font:500 15px 'Helvetica Neue',Arial,sans-serif;letter-spacing:0;text-transform:none">54.7 cm</text></g>
+      </g>
+    </g>
+  </svg>
