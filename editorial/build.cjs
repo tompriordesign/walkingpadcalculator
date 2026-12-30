@@ -38,7 +38,7 @@ const match='<img class="match" alt="An evening walk in front of the football on
 const head=`<header><div class="wrap bar">${logo}
 <nav id="nav" aria-label="Main"><a href="/#calculator">Calculator</a><a href="/guides/">Walking notes</a><a href="/downloads/">Free downloads</a><a href="/#equipment">Pad sizes</a></nav>
 <button class="menu" id="menuButton" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></div></header>`;
-const foot=`<footer><div class="wrap"><div class="footlinks">${logo}<a href="/guides/">Walking notes</a><a href="/downloads/">Free downloads</a><a href="/#calculator">Calculator</a><a href="/privacy/">Privacy</a><a href="#top">Back to top</a></div></div></footer>`;
+const foot=`<footer><div class="wrap"><div class="footlinks">${logo}<a href="/guides/">Walking notes</a><a href="/downloads/">Free downloads</a><a href="/#calculator">Calculator</a><a href="/privacy/">Privacy</a><a href="#top">Back to top</a></div><p class="stats-control" hidden id="statPanel">We count visits and use of tools and guides to improve the site. <span id="statStatus" role="status"></span> <button class="link" id="statChoice" type="button" hidden>Turn off statistics</button></p></div></footer>`;
 function page(route,title,desc,body,schema){
  const url=site+route;
  const kind=schema?.['@type']==='Article'?'article':'website';
@@ -141,8 +141,13 @@ page('privacy/','Privacy | Walking Pad Calculator','How the calculator, walking 
 <h2>Using the tools</h2><p>Calculations, the step timer, the search box and the pad finder run in your browser. We don’t send the figures you type to a server or put them in a link. Reloading resets the calculator. If you copy an invitation, it goes onto your clipboard for you to share.</p>
 <h2>Saving a guide</h2><p>Download any sheet without giving us a name or an email address. The copy you fill in is yours. We don’t receive what you write on it.</p>
 <h2>Visits to the site</h2><p>We host this site on Vercel. Like any web host, it handles requests for pages and files, including your IP address. The fonts and illustrations are served here too.</p>
-<p id="stats-notice">We use Vercel Web Analytics to count visits and see which pages people read. We remove query strings and fragments from the page address. Vercel can report the referring website, browser, device type and approximate location. We don’t set advertising or analytics cookies, or track individual clicks.</p>
-<p>To opt out, turn on Global Privacy Control or Do Not Track in your browser. When either signal is present, the site skips Web Analytics.</p><p>You can read <a class="link" href="https://vercel.com/legal/privacy-policy" rel="noreferrer">Vercel’s privacy policy</a> for more information. If you follow a link to a manufacturer, their own privacy policy applies.</p>
+<p id="stats-notice">We count visits to see which pages readers find useful. Vercel Web Analytics can report the referring website, browser, device type and approximate location. We remove query strings and fragments from the page address. We don’t use analytics or advertising cookies.</p>
+<h2 id="statistics">Calculator and guide statistics</h2>
+<p>We count how many browsers use a calculator each day and how often readers choose to preview or download each PDF. This helps us decide which tools and guides to improve. A download click can’t tell us whether you saved or printed a file.</p>
+<p>When you use a calculator, we save just the UK date in your browser’s local storage. This stops another calculation in the same browser counting twice that day. The date is cleared on your next visit on a later day or if you turn statistics off. No personal identifier is assigned.</p>
+<p>Our counter receives the type of action and, for a PDF, the guide name. It saves daily totals in a private file in Vercel’s London storage, with up to 90 days of figures. Older totals are removed when the report next updates. We don’t keep a list of individual actions or link them to you.</p>
+<h2>Your choice</h2><p>Use the statistics control at the bottom of any page. Turning statistics off applies to both visit counts and tool use. We remember that choice in this browser until you change it or clear site data. We also respect Global Privacy Control and Do Not Track. Choosing to opt out won’t affect the tools or downloads.</p>
+<p>You can read <a class="link" href="https://vercel.com/legal/privacy-policy" rel="noreferrer">Vercel’s privacy policy</a> for more information. If you follow a link to a manufacturer, their own privacy policy applies.</p>
 </div></main>`);
 const urls=[site,site+'guides/',site+'downloads/',...guideData.map(g=>site+link(g))];
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(url=>'<url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>\n');

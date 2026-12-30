@@ -157,12 +157,12 @@ for(const [goal,done,pace,length,out] of [[8000,6200,2.4,60,'27 minutes'],[8000,
  assert(estimate.textContent.includes(out),estimate.textContent);
 }
 const stats=fs.readFileSync('dist/stats.js','utf8');
-vm.runInNewContext(stats.replace("const enabled=true","const enabled=false"),{});
+
 const origin=new URL(site).origin;
-const ctx={URL,document:{getElementById:()=>null,createElement:()=>({}),head:{appendChild(){}}},window:{},location:new URL(site),navigator:{}};
+const ctx={URL,document:{addEventListener(){},getElementById:()=>null,createElement:()=>({}),head:{appendChild(){}}},window:{addEventListener(){}},location:new URL(site),navigator:{}};
 vm.runInNewContext(stats,ctx);
 for(const navigator of [{doNotTrack:'1'},{globalPrivacyControl:true}]){
- const window={};vm.runInNewContext(stats,{...ctx,window,navigator});assert(!window.va);
+ const window={addEventListener(){}};vm.runInNewContext(stats,{...ctx,window,navigator});assert(!window.va);
 }
 vm.runInNewContext(stats,{location:new URL('http://localhost/')});
 const handler=ctx.window.vaq[0][1];

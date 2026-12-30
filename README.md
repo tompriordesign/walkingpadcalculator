@@ -10,8 +10,14 @@ The four A4 PDFs and JPEG previews are checked in. To regenerate them on macOS s
 
 ## Deployment
 
-Vercel publishes the committed contents of `dist` as a static site with no build step. Push a preview branch, check the Vercel result and merge into main for production. Check the public pages, PDF responses and sitemap afterwards.
+Vercel serves the committed contents of `dist` and runs the write-only counter in `api/usage.js`. The private store uses Vercel Blob and the project’s native OIDC connection. Do not put access keys, exports or live reports in the repository. Run `npm ci` and `npm test` from the repository root before deployment. Use a preview branch before promoting to main. Local development and previews do not record actions.
 
-## Web analytics
+## Statistics
 
-Vercel Web Analytics is enabled for the production hostname through `dist/stats.js`. The integration allows pageviews only, drops query strings and fragments, and respects Do Not Track and Global Privacy Control. It sends no search terms, form values or click events. When changing this setting, update the static privacy notice in `editorial/build.cjs` and rerun the build and tests.
+Page visits appear in Vercel Web Analytics. The public site sends no query strings, form values or search terms to the action counter. Both systems honour Global Privacy Control, Do Not Track and the footer control. A browser records only the UK date of the last counted use and any opt-out setting.
+
+In the Vercel project, open Storage, walking-pad-usage, Manage Blobs. Download `walking-report.html` and open it locally in a browser for a snapshot. Download a fresh copy for new totals. Only the Vercel project team should have access to this report. It contains daily totals and is trimmed to 90 days on each update. The underlying counter does not log IPs or assign visitor IDs.
+
+A calculator use is the first duration selection, valid input change, listed cost selection or applied day plan in a browser on a UK date, across both calculators. A page load or switching between tabs alone does not count. The estimate can overcount people using multiple devices, private windows or disabled storage. Preview and download clicks count independently, including repeat clicks. Direct PDF URLs and completed saves are not measured. Blockers, opt-outs, connectivity and service limits can reduce counts.
+
+Each counted action normally costs one private read and one write. Monitor the team’s Blob allowance. The site and PDFs continue to work if reporting pauses. The owner can turn off counters independently by removing the event listeners in `dist/stats.js` and updating the notice in `editorial/build.cjs`.

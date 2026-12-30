@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "name": "walking-pad-calculator",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node editorial/test.cjs && node editorial/usage-test.cjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "3.0.1"
+  }
+}

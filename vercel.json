@@ -3,5 +3,8 @@
   "outputDirectory": "dist",
   "buildCommand": null,
   "cleanUrls": true,
-  "trailingSlash": true
+  "trailingSlash": true,
+  "regions": [
+    "lhr1"
+  ]
 }

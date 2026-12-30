@@ -307,7 +307,15 @@ document.addEventListener('click',e=>{
  if(!b||b.dataset.action!=='menu')toggleMenu(false);
  if(!b)return;
  const {action:key,id,opt,filter:f,mode:m}=b.dataset;
- if(b.dataset.minutes){preset(b.dataset.minutes);return}
+ if(b.dataset.minutes){
+  const previous=$('callSteps').textContent;
+  preset(b.dataset.minutes);
+  const result=$('callSteps');
+  if(previous!==result.textContent&&result.animate&&window.matchMedia('(prefers-reduced-motion: no-preference)').matches){
+   result.animate([{opacity:.72,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:230,easing:'cubic-bezier(.18,.78,.28,1)'});
+  }
+  return;
+ }
  if(b.hash==='#equipment')$('equipment').open=true;
  if(b.hash==='#steps'&&mode!=='steps'){mode='steps';renderControls()}
  if(b.dataset.view){currentView=b.dataset.view;drawPad();return}
