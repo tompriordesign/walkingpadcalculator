@@ -2,6 +2,7 @@
 const fs=require('node:fs'), vm=require('node:vm'),path=require('node:path');
 const read=n=>fs.readFileSync(path.join('dist',n),'utf8');
 const write=(name,s)=>{const p=path.join('dist',name);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,s)};
+const toolbox=require('./tools.cjs');
 const site='https://www.walkingpadcalculator.com/';
 const guideData=JSON.parse(fs.readFileSync('editorial/guides.json','utf8'));
 const {pads,padDiagram}=vm.runInNewContext(read('models.js')+'\n'+read('diagram.js')+'\n;({pads,padDiagram})');
@@ -36,14 +37,15 @@ const publisher={'@type':'Organization',name:'Walking Pad Calculator',url:site};
 const logo='<a class="brand" href="/"><img src="/mark.svg" alt="" width="92" height="68"><span>Walking Pad<br>Calculator</span></a>';
 const match='<img class="match" alt="An evening walk in front of the football on TV." src="/match.webp" width="1050" height="700">';
 const head=`<header><div class="wrap bar">${logo}
-<nav id="nav" aria-label="Main"><a href="/#calculator">Calculator</a><a href="/guides/">Walking notes</a><a href="/downloads/">Free downloads</a><a href="/#equipment">Pad sizes</a></nav>
+<nav id="nav" aria-label="Main"><a href="/#calculator">Calculator</a><a href="/tools/">Tools</a><a href="/guides/">Walking notes</a><a href="/downloads/">Free downloads</a><a href="/#equipment">Pad sizes</a></nav>
 <button class="menu" id="menuButton" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></div></header>`;
 const foot=`<footer><div class="wrap"><div class="footlinks">${logo}<a href="/guides/">Walking notes</a><a href="/downloads/">Free downloads</a><a href="/#calculator">Calculator</a><a href="/privacy/">Privacy</a><a href="#top">Back to top</a></div><p class="stats-control" hidden id="statPanel">We count visits and use of tools and guides to improve the site. <span id="statStatus" role="status"></span> <button class="link" id="statChoice" type="button" hidden>Turn off statistics</button></p></div></footer>`;
-function page(route,title,desc,body,schema){
+function page(route,title,desc,body,schema,mod=''){
  const url=site+route;
  const kind=schema?.['@type']==='Article'?'article':'website';
  const data=schema?'<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org',publisher,...schema})+'</script>':'';
- const header=head.replace('href="/'+route+'"','href="/'+route+'" aria-current="page"');
+ const current=mod?'tools/':route;
+ const header=head.replace('href="/'+current+'"','href="/'+current+'" aria-current="'+(mod?'location':'page')+'"');
  write(route+'index.html',`<!doctype html>
 <html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -53,6 +55,8 @@ function page(route,title,desc,body,schema){
 <meta property="og:title" content="${enc(title)}"><meta property="og:description" content="${enc(desc)}">
 <meta name="theme-color" content="#fff8ed"><meta name="referrer" content="origin">
 <link rel="icon" type="image/svg+xml" href="/mark.svg"><link rel="stylesheet" href="/site.css">
+${route.startsWith('tools/')?'<link rel="stylesheet" href="/tools.css">':''}
+${mod?'<link rel="stylesheet" href="/'+mod+'.css"><script defer src="/'+mod+'.js"></script>':''}
 ${data}
 <script src="/reading.js" defer></script><script src="/stats.js" defer></script></head>
 <body id="top"><a href="#main" class="skip">Skip to content</a>${header}
@@ -63,13 +67,16 @@ const find=slug=>guideData.find(g=>g.slug===slug);
 const topicGroup=t=>guideData.filter(g=>g.topic===t);
 const summary=g=>`<strong>${enc(g.title)}</strong><em>${enc(g.why)}</em>`;
 const indexLinks=guideData.filter(g=>g.spot&&!g.inline).map(g=>`<li><a href="${link(g)}">${icon(g)}${summary(g)}</a></li>`).join('\n');
-const home=read('index.html').replace(/<!-- start guides -->[\s\S]*?<!-- end guides -->/,()=>`<!-- start guides -->
+const home=read('index.html')
+ .replace(/<!-- tools -->[\s\S]*?<!-- end tools -->/,()=>'<!-- tools -->\n'+toolbox.trail+'\n<!-- end tools -->')
+ .replace(/<!-- start guides -->[\s\S]*?<!-- end guides -->/,()=>`<!-- start guides -->
 <section id="reading" aria-labelledby="reading-title">
 <h2 id="reading-title">Walking notes</h2><ul class="journal">${indexLinks}</ul>
 <div class="all-notes"><a href="guides/">Browse all ${guideData.length} walking notes</a><a href="downloads/">Free guides &amp; planners</a></div>
 </section>
 <!-- end guides -->`);
 write('index.html',home);
+toolbox.build({page,find,site,downloads,enc});
 const indexItem=g=>`<li data-keywords="${enc(g.seo+' '+g.description+' '+(g.search||''))}"><a href="/${link(g)}">${summary(g)}</a></li>`;
 const sections=Object.entries(topics).map(([key,[name,spot,description]])=>`
 <section class="shelf" id="${key}" aria-labelledby="${key}-title">
@@ -80,7 +87,7 @@ page('guides/','Walking pad guides | Steps, working from home and choosing a pad
 <div class="shelf-intro"><div><h1>Walking notes</h1>
 <p>What to try on your first walk, which calls to sit down for and where on earth to put the chair.</p></div>
 <div class="lookup" hidden><label for="query">Search all ${guideData.length} notes</label><div><input type="search" id="query" autocomplete="off" placeholder="Try “5,000 steps” or “sofa”"><button type="button" class="link" id="clear" hidden>Clear</button></div></div></div>
-<div class="topics">${Object.entries(topics).map(([id,[name]])=>`<a href="#${id}">${enc(name)}</a>`).join('')}<a href="/downloads/">Free downloads</a></div>
+<div class="topics"><a href="/tools/">Walking tools</a>${Object.entries(topics).map(([id,[name]])=>`<a href="#${id}">${enc(name)}</a>`).join('')}<a href="/downloads/">Free downloads</a></div>
 <p id="matches" aria-live="polite"></p>${sections}
 <p class="more-links"><a href="/downloads/">Take a look at the printable guides</a></p>
 </main>`,{'@type':'CollectionPage',name:'Walking notes',url:site+'guides/',mainEntity:{'@type':'ItemList',itemListElement:guideData.map((g,i)=>({'@type':'ListItem',position:i+1,url:site+link(g),name:g.title}))}});
@@ -95,7 +102,7 @@ page('downloads/','Free walking pad guides and printable planners | A4 PDFs','Fo
 `<main class="wrap directory" id="main">
 <div class="shelf-intro sheets"><div><h1>Free downloads</h1><p>Four little guides to keep by your desk or stick on the fridge. Fill them in on screen or print a copy. No email needed.</p></div><i class="spot dog" aria-hidden="true"></i></div>
 <div class="papers">${papers}</div>
-<p class="more-links"><a href="/guides/">Browse all the walking notes</a></p>
+<p class="more-links"><a href="/tools/week/">Try the weekly planner online</a><a href="/tools/step-length/">Measure your step online</a></p>
 </main>`,{'@type':'CollectionPage',name:'Walking pad printables',url:site+'downloads/',hasPart:Object.entries(downloads).map(([id,[name]])=>({'@type':'DigitalDocument',name,url:site+pdfLink(id).slice(1),encodingFormat:'application/pdf'}))});
 
 
@@ -129,7 +136,7 @@ for(const g of guideData){
 <article><h1>${enc(g.title)}</h1><p class="byline">Walking Pad Calculator · ${date}</p>
 <div class="longread"><p class="intro">${enc(g.intro)}</p>
 ${picture(g)}${content}
-<p><a class="link" data-tool href="/${g.anchor}">${enc(g.cta)}</a></p>${sources(g)}
+${toolbox.companion(g)}<p><a class="link" data-tool href="/${g.anchor}">${enc(g.cta)}</a></p>${sources(g)}
 <aside class="companion"><a href="/downloads/#${sheet}"><img src="/downloads/${sheet}.jpg" alt="" loading="lazy" width="108" height="153"><span>Free printable<strong>${enc(downloads[sheet][0])}</strong></span></a><a class="link" href="${pdfLink(sheet)}" download>Download PDF</a></aside>
 <div class="also"><strong>More to read</strong>${related.map(x=>`<a href="/${link(x)}">${enc(x.title)}</a>`).join('')}<a href="/guides/">All walking notes</a></div>
 </div></article></main>`;
@@ -137,18 +144,20 @@ ${picture(g)}${content}
 }
 page('privacy/','Privacy | Walking Pad Calculator','How the calculator, walking notes and free downloads handle your information.',
 `<main class="story" id="main"><h1>Privacy</h1><div class="longread">
-<p class="intro">Your measurements and answers stay in this browser tab.</p>
-<h2>Using the tools</h2><p>Calculations, the step timer, the search box and the pad finder run in your browser. We don’t send the figures you type to a server or put them in a link. Reloading resets the calculator. If you copy an invitation, it goes onto your clipboard for you to share.</p>
+<p class="intro">Your measurements and walking plans stay in your browser.</p>
+<h2>Using the tools</h2><p>Calculations, the timer, the search box and the pad finder run in your browser. We don’t send the figures you type to a server or put them in a link. Reloading resets the calculator. If you copy a weekly summary or invitation, it goes onto your clipboard for you to share.</p>
+<h2>Your week and your step length</h2><p>The <a class="link" href="/tools/week/">weekly planner</a> only saves your week if you ask it to. It uses local storage on this browser to keep the week’s start date and your planned and logged minutes. Anyone using this browser profile can see that saved week. You can remove it in the planner. When you next use the planner in a new UK week, it clears the previous week’s saved figures.</p>
+<p>If you choose to use your measured step length in the main calculator, the site passes the number to it in this tab’s session storage. The calculator removes the stored number when it opens. We don’t send it to a server.</p>
 <h2>Saving a guide</h2><p>Download any sheet without giving us a name or an email address. The copy you fill in is yours. We don’t receive what you write on it.</p>
 <h2>Visits to the site</h2><p>We host this site on Vercel. Like any web host, it handles requests for pages and files, including your IP address. The fonts and illustrations are served here too.</p>
 <p id="stats-notice">We count visits to see which pages readers find useful. Vercel Web Analytics can report the referring website, browser, device type and approximate location. We remove query strings and fragments from the page address. We don’t use analytics or advertising cookies.</p>
 <h2 id="statistics">Calculator and guide statistics</h2>
-<p>We count how many browsers use a calculator each day and how often readers choose to preview or download each PDF. This helps us decide which tools and guides to improve. A download click can’t tell us whether you saved or printed a file.</p>
+<p>We count how many browsers use a calculator each day, including the podcast and step length calculators. We also count how often readers choose to preview or download each PDF. This helps us decide which tools and guides to improve. A download click can’t tell us whether you saved or printed a file.</p>
 <p>When you use a calculator, we save just the UK date in your browser’s local storage. This stops another calculation in the same browser counting twice that day. The date is cleared on your next visit on a later day or if you turn statistics off. No personal identifier is assigned.</p>
 <p>Our counter receives the type of action and, for a PDF, the guide name. It saves daily totals in a private file in Vercel’s London storage, with up to 90 days of figures. Older totals are removed when the report next updates. We don’t keep a list of individual actions or link them to you.</p>
 <h2>Your choice</h2><p>Use the statistics control at the bottom of any page. Turning statistics off applies to both visit counts and tool use. We remember that choice in this browser until you change it or clear site data. We also respect Global Privacy Control and Do Not Track. Choosing to opt out won’t affect the tools or downloads.</p>
 <p>You can read <a class="link" href="https://vercel.com/legal/privacy-policy" rel="noreferrer">Vercel’s privacy policy</a> for more information. If you follow a link to a manufacturer, their own privacy policy applies.</p>
 </div></main>`);
-const urls=[site,site+'guides/',site+'downloads/',...guideData.map(g=>site+link(g))];
+const urls=[site,site+'guides/',site+'downloads/',...toolbox.routes.map(route=>site+route),...guideData.map(g=>site+link(g))];
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(url=>'<url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>\n');
 console.log('Built',guideData.length,'articles, guide index, downloads and privacy pages.');

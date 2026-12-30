@@ -3,7 +3,7 @@
   "name": "walking-pad-calculator",
   "version": "1.0.0",
   "scripts": {
-    "test": "node editorial/test.cjs && node editorial/usage-test.cjs"
+    "test": "node editorial/test.cjs && node editorial/usage-test.cjs && node editorial/week-test.cjs && node editorial/tools-test.cjs"
   },
   "dependencies": {
     "@vercel/blob": "3.0.1"

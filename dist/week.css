@@ -1,0 +1,102 @@
+.weekly{
+  --wk-rule:var(--hair,#d8bdb0);
+  --wk-pink:var(--pink,#ffd5d9);
+  color:var(--ink);
+  background:var(--paper,#fff8ed);
+  line-height:1.4;
+  letter-spacing:-.015em;
+  font-variant-numeric:tabular-nums;
+  border-bottom:1px solid var(--wk-rule);
+}
+.weekly::before{
+  content:"";display:block;height:9px;margin-bottom:clamp(18px,3vw,30px);
+  background:repeating-linear-gradient(-50deg,var(--wk-pink) 0 9px,transparent 9px 15px);
+}
+.weekly [hidden]{display:none!important}
+.weekly .wk-page{display:grid;grid-template-columns:minmax(0,39fr) minmax(0,53fr);gap:8%;align-items:start}
+.weekly .wk-page>*{min-width:0}
+.weekly h2,.weekly h3{font:700 clamp(1.45rem,2.4vw,1.85rem)/1.12 var(--display);letter-spacing:-.04em;margin:0;padding:0;text-wrap:balance}
+.weekly h3{font-size:1.35rem;margin-bottom:.5em}
+.weekly p{margin:0;font-size:1rem;line-height:1.4;text-wrap:pretty}
+.weekly p+p{margin-top:.55em}
+.weekly p.wk-caption{font-size:.91rem;color:var(--dim);margin-top:.36em}
+.weekly .wk-count{margin:1.35rem 0;padding-bottom:1.3rem;border-bottom:1px solid var(--wk-rule)}
+.weekly dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.weekly dl>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;min-width:0}
+.weekly dt,.weekly legend{font-size:.94rem;font-weight:700;letter-spacing:-.02em}
+.weekly dd{font:700 clamp(2.05rem,4.2vw,3.1rem)/1.12 var(--display);letter-spacing:-.05em}
+.weekly dl>div+div,.weekly [aria-current=date]{color:var(--accent)}
+.weekly .wk-track{height:10px;border-radius:3px;margin:.98rem 0 .5rem;background:var(--wk-pink);overflow:hidden}
+.weekly .wk-track span{display:block;height:100%;background:var(--accent)}
+.weekly .wk-count p{font-size:.94rem;color:var(--dim)}
+.weekly .wk-track[hidden]+p{margin-top:.8rem}
+.weekly fieldset{border:none;padding:0;margin:1rem 0 0;min-width:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.weekly legend{padding:0;margin-bottom:7px}
+.weekly [data-length]{font-weight:700;background:var(--paper);text-align:center;min-height:44px;border:1px solid var(--wk-rule);border-radius:9px}
+.weekly [data-length]:hover{border-color:var(--accent)}
+.weekly [data-length][aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.weekly [data-undo],.weekly [data-clear],.weekly [data-blank],.weekly summary{
+  color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:.18em
+}
+.weekly [data-undo],.weekly [data-clear],.weekly summary{min-height:44px;font-size:.95rem}
+.weekly [data-blank]{padding:5px 0;margin:-5px 0}
+.weekly table{width:100%;border-collapse:collapse;table-layout:fixed}
+.weekly th,.weekly td{font-size:1rem;color:var(--ink);padding:0;line-height:1.2;text-align:center}
+.weekly tr{border-bottom:1px solid var(--wk-rule)}
+.weekly thead tr{border-bottom:1.5px solid var(--ink)}
+.weekly thead th{padding:.38rem 0 .92rem;font-weight:700}
+.weekly thead th span{font-size:.83em;font-weight:400}
+.weekly th:first-child{width:47%;text-align:left}
+.weekly td{padding:8px 3px}
+.weekly label{display:flex;align-items:center;gap:clamp(7px,1.4vw,15px);min-height:60px;cursor:pointer}
+.weekly time{display:block;color:var(--dim);font-size:.86rem;font-weight:500;margin-top:.19em}
+.weekly time[aria-current=date]{font-weight:700}
+.weekly input[type=checkbox]{margin:0;flex:none;width:21px;height:21px;accent-color:var(--accent);cursor:pointer}
+.weekly input[type=text]{min-width:0;width:100%;max-width:91px;height:44px;line-height:1.1;font-size:1.06rem;font-weight:700;font-variant-numeric:tabular-nums;text-align:center;padding:0 2px;border:1px solid var(--wk-rule);border-radius:8px;background:#fffdf9}
+.weekly input[data-log]{color:var(--accent)}
+.weekly input[type=text]::placeholder{color:var(--dim);opacity:.75;font-weight:400}
+.weekly input[type=text]:hover{border-color:var(--accent)}
+.weekly input[aria-invalid=true]{border:2px solid var(--accent);background:#ffe9e5}
+.weekly .wk-error{font-size:.93rem;color:var(--accent);margin-top:10px}
+.weekly .wk-actions{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem 5%;padding:1.6rem 0}
+.weekly .wk-actions>div{min-width:0;flex:1 1 20rem}
+.weekly .wk-actions p,.weekly .wk-roll p{margin-top:.55rem;font-size:.945rem;color:var(--dim);max-width:44ch}
+.weekly .wk-actions p:empty{display:none}
+.weekly .wk-actions button,.weekly .wk-confirm button{vertical-align:middle;margin-right:1rem;max-width:100%}
+.weekly .wk-actions button:last-of-type,.weekly .wk-confirm button:last-of-type{margin-right:0}
+.weekly .wk-confirm,.weekly .wk-roll{border-left:4px solid var(--accent);padding:.8rem 1.1rem;margin-bottom:1rem;background:#ffe9e5}
+.weekly .wk-confirm button{margin-top:.8rem}
+.weekly textarea{font:inherit;color:var(--ink);width:100%;resize:vertical;background:#fffdf9;border:1px solid var(--wk-rule);border-radius:9px;padding:14px;margin-bottom:1rem}
+.weekly :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:850px){
+  .weekly .wk-page{gap:5%;grid-template-columns:minmax(0,43fr) minmax(0,52fr)}
+  .weekly thead th span{display:block}
+  .weekly .wk-actions>div{flex-basis:17.5rem}
+  .weekly .wk-actions .btn{padding-inline:14px}
+}
+@media(max-width:760px){
+  .weekly .wk-page{display:block}
+  .weekly .wk-list{margin-top:1.5rem}
+  .weekly .wk-actions{padding-block:1.25rem;flex-direction:column}
+  .weekly .wk-actions>div{flex:auto;width:100%}
+  .weekly .wk-count{margin:1rem 0;padding-bottom:1rem}
+  .weekly .wk-overview h2{font-size:clamp(1.33rem,5.9vw,1.8rem)}
+  .weekly dd{font-size:clamp(2rem,9.4vw,2.7rem)}
+  .weekly label{min-height:58px}
+  .weekly .wk-list th:first-child{width:48%}
+}
+@media(max-width:420px){
+  .weekly time{font-size:.75rem}
+  .weekly th,.weekly dt{font-size:.91rem}
+  .weekly input[type=checkbox]{width:18px;height:18px}
+  .weekly td{padding-inline:2px}
+  .weekly .wk-actions .btn{margin-right:.6rem}
+  .weekly .wk-actions [data-clear]{font-size:.9rem}
+}
+@media print{
+  .weekly .wk-actions,.weekly .wk-confirm,.weekly fieldset,.weekly .wk-overview>p:not(.wk-caption),.weekly h3,.weekly [data-undo]{display:none}
+  .weekly .wk-page{display:block}
+  .weekly input[type=text]{border:0}
+  .weekly label{min-height:0}
+  .weekly tr{break-inside:avoid}
+}

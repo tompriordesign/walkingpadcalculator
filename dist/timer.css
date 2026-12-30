@@ -1,0 +1,48 @@
+.walk-break{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(20em,1fr);gap:7%;align-items:center;
+  color:var(--ink);padding:clamp(22px,3vw,40px) 2%;
+  border-block:1px solid var(--hair)
+}
+.walk-break .wb-face{
+  container-type:inline-size;position:relative;width:min(100%,410px);aspect-ratio:1;
+  justify-self:center;border-radius:50%;background:var(--paper)
+}
+.walk-break .wb-face svg{display:block;width:100%;height:100%}
+.walk-break .wb-face :is(img,[role=timer],#wbState){
+  position:absolute;left:50%;transform:translate(-50%,-50%);white-space:nowrap;line-height:1
+}
+.walk-break .wb-face img{width:17%;height:auto;top:27%}
+.walk-break [role=timer]{
+  top:50%;font:700 20cqi/1 var(--display);letter-spacing:-.06em;
+  padding-right:.06em;font-variant-numeric:tabular-nums
+}
+.walk-break #wbState{top:69%;font-weight:700;font-size:max(1rem,5.5cqi);letter-spacing:-.024em;color:var(--accent)}
+.walk-break fieldset,.walk-break legend{margin:0;padding:0;min-width:0;border:0}
+.walk-break legend{font:700 clamp(1.55rem,2.7vw,2.1rem)/1.13 var(--display);letter-spacing:-.04em}
+.walk-break .wb-options,.walk-break .wb-buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px}
+.walk-break :is(button,input){
+  min-width:0;min-height:48px;border:1px solid var(--ink);border-radius:4px;
+  text-align:center;font-size:1.06rem;font-weight:700;letter-spacing:-.025em;background:var(--paper)
+}
+.walk-break button:is(:enabled:hover,[aria-pressed=true]){background:var(--pink)}
+.walk-break button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--ink);opacity:1}
+.walk-break label{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;letter-spacing:-.015em;
+  margin-top:15px;padding-bottom:20px;border-bottom:1px solid var(--hair);font-size:1.08rem
+}
+.walk-break label span{white-space:nowrap}
+.walk-break input{width:5em;min-height:44px;margin-right:4px;padding:4px}
+.walk-break input:disabled{color:var(--dim);border-color:var(--hair)}
+.walk-break .wb-buttons{grid-template-columns:1.55fr 1fr}
+.walk-break .wb-buttons button{font-size:1.19rem;min-height:54px}
+.walk-break #wbGo{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+.walk-break #wbGo:hover{background:var(--ink);border-color:var(--ink)}
+.walk-break .wb-controls p{font-size:1rem;line-height:1.4;letter-spacing:-.015em;color:var(--dim);margin:18px 0 0;text-wrap:pretty}
+@media(max-width:760px){
+  .walk-break{grid-template-columns:minmax(0,1fr);gap:22px;padding-inline:0}
+  .walk-break .wb-face{width:min(79%,310px)}
+  .walk-break .wb-options,.walk-break .wb-buttons{gap:6px;margin-top:15px}
+  .walk-break .wb-options button{font-size:clamp(.9rem,4vw,1.08rem)}
+  .walk-break label{font-size:1rem;margin-top:12px;padding-bottom:15px}
+}
+@media(prefers-reduced-motion:reduce){.walk-break button{transition:none}}

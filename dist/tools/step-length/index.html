@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step length calculator | Measure your steps on the floor or a walking pad</title>
+<meta name="description" content="A step goes from one foot to the other. Count both feet over a distance you can measure, then try your numbers below."><link rel="canonical" href="https://www.walkingpadcalculator.com/tools/step-length/">
+<meta property="og:url" content="https://www.walkingpadcalculator.com/tools/step-length/"><meta property="og:type" content="website">
+<meta property="og:title" content="Step length calculator | Measure your steps on the floor or a walking pad"><meta property="og:description" content="A step goes from one foot to the other. Count both feet over a distance you can measure, then try your numbers below.">
+<meta name="theme-color" content="#fff8ed"><meta name="referrer" content="origin">
+<link rel="icon" type="image/svg+xml" href="/mark.svg"><link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/tools.css">
+<link rel="stylesheet" href="/measure.css"><script defer src="/measure.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","publisher":{"@type":"Organization","name":"Walking Pad Calculator","url":"https://www.walkingpadcalculator.com/"},"@type":"WebApplication","name":"Step length calculator","url":"https://www.walkingpadcalculator.com/tools/step-length/","applicationCategory":"LifestyleApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":0,"priceCurrency":"GBP"}}</script>
+<script src="/reading.js" defer></script><script src="/stats.js" defer></script></head>
+<body id="top"><a href="#main" class="skip">Skip to content</a><header><div class="wrap bar"><a class="brand" href="/"><img src="/mark.svg" alt="" width="92" height="68"><span>Walking Pad<br>Calculator</span></a>
+<nav id="nav" aria-label="Main"><a href="/#calculator">Calculator</a><a href="/tools/" aria-current="location">Tools</a><a href="/guides/">Walking notes</a><a href="/downloads/">Free downloads</a><a href="/#equipment">Pad sizes</a></nav>
+<button class="menu" id="menuButton" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></div></header>
+<main class="wrap tool-page tool-step-length" id="main">
+<div class="tool-lead"><a class="link" href="/tools/">← All walking tools</a><h1>Find your step length</h1><p>A step goes from one foot to the other. Count both feet over a distance you can measure, then try your numbers below.</p></div>
+<div class="tool-surface"><noscript>Turn on JavaScript to use this tool. The walking notes and printables below work without it.</noscript>
+<div class="measure-work" id="footsteps" data-calculation>
+<div class="measure-choices">
+<fieldset class="measure-options"><legend>Where are you measuring?</legend><div><label><input type="radio" name="surface" value="floor" checked><span>On the floor</span></label><label><input type="radio" name="surface" value="pad"><span>On a walking pad</span></label></div></fieldset>
+<p id="method-hint"></p>
+<div class="measure-pair">
+<label class="measure-quantity" for="travel"><span id="travel-caption">Distance</span>
+ <span><input id="travel" type="number" inputmode="decimal" required min="0.01" max="100000" step="0.01" value="6.2"><span id="travel-unit">m</span></span></label>
+<label class="measure-quantity" for="steps-counted"><span id="steps-counted-caption">Steps counted</span>
+ <span><input id="steps-counted" type="number" inputmode="numeric" required min="1" max="100000" step="1" value="10"><span id="steps-counted-unit">steps</span></span></label>
+</div>
+<button type="button" class="link measure-reset">Reset example</button>
+</div>
+<div class="measure-paper"><i class="spot shoes" aria-hidden="true"></i>
+<div aria-live="polite" aria-atomic="true"><p class="measure-error" hidden></p>
+<div class="measure-output"><p>Your average step</p><strong id="step-result"></strong><p id="per-km"></p>
+<div class="measure-rule"><p id="carry-hint"></p><a class="link" id="carry-step" href="/#steps">Use this in the calculator</a></div>
+</div></div></div></div>
+<details class="measure-help"><summary>What counts as a step?</summary><p>If you start on your left heel, count your right foot landing as one and your left foot landing again as two. That pair makes a stride.</p><p>Divide the distance in centimetres by the number of steps. For example, 6.2 metres is 620 cm. Over ten steps that’s 62 cm each. A longer measured walk reduces the effect of a rounded distance reading.</p></details></div>
+<aside class="beside"><h2>Alongside your walk</h2><div>
+<a href="/guides/measure-step-length-walking-pad/">How long is one of your steps?</a>
+<a href="/downloads/step-check.pdf" download>How long is your step? (PDF)</a>
+<a href="/tools/podcast/">Podcast walk calculator</a></div></aside></main>
+<footer><div class="wrap"><div class="footlinks"><a class="brand" href="/"><img src="/mark.svg" alt="" width="92" height="68"><span>Walking Pad<br>Calculator</span></a><a href="/guides/">Walking notes</a><a href="/downloads/">Free downloads</a><a href="/#calculator">Calculator</a><a href="/privacy/">Privacy</a><a href="#top">Back to top</a></div><p class="stats-control" hidden id="statPanel">We count visits and use of tools and guides to improve the site. <span id="statStatus" role="status"></span> <button class="link" id="statChoice" type="button" hidden>Turn off statistics</button></p></div></footer></body></html>

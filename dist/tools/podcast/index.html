@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podcast walking calculator | Playback speed, walking time and steps</title>
+<meta name="description" content="Tell us where you are in the episode and how fast you listen. We’ll work out how long the rest will take and where to pause for two shorter walks."><link rel="canonical" href="https://www.walkingpadcalculator.com/tools/podcast/">
+<meta property="og:url" content="https://www.walkingpadcalculator.com/tools/podcast/"><meta property="og:type" content="website">
+<meta property="og:title" content="Podcast walking calculator | Playback speed, walking time and steps"><meta property="og:description" content="Tell us where you are in the episode and how fast you listen. We’ll work out how long the rest will take and where to pause for two shorter walks.">
+<meta name="theme-color" content="#fff8ed"><meta name="referrer" content="origin">
+<link rel="icon" type="image/svg+xml" href="/mark.svg"><link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/tools.css">
+<link rel="stylesheet" href="/measure.css"><script defer src="/measure.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","publisher":{"@type":"Organization","name":"Walking Pad Calculator","url":"https://www.walkingpadcalculator.com/"},"@type":"WebApplication","name":"Podcast walk calculator","url":"https://www.walkingpadcalculator.com/tools/podcast/","applicationCategory":"LifestyleApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":0,"priceCurrency":"GBP"}}</script>
+<script src="/reading.js" defer></script><script src="/stats.js" defer></script></head>
+<body id="top"><a href="#main" class="skip">Skip to content</a><header><div class="wrap bar"><a class="brand" href="/"><img src="/mark.svg" alt="" width="92" height="68"><span>Walking Pad<br>Calculator</span></a>
+<nav id="nav" aria-label="Main"><a href="/#calculator">Calculator</a><a href="/tools/" aria-current="location">Tools</a><a href="/guides/">Walking notes</a><a href="/downloads/">Free downloads</a><a href="/#equipment">Pad sizes</a></nav>
+<button class="menu" id="menuButton" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></div></header>
+<main class="wrap tool-page tool-podcast" id="main">
+<div class="tool-lead"><a class="link" href="/tools/">← All walking tools</a><h1>One episode on foot</h1><p>Tell us where you are in the episode and how fast you listen. We’ll work out how long the rest will take and where to pause for two shorter walks.</p></div>
+<div class="tool-surface"><noscript>Turn on JavaScript to use this tool. The walking notes and printables below work without it.</noscript>
+<div class="measure-work" id="episode" data-calculation>
+<div class="measure-choices">
+<div class="measure-pair">
+<label class="measure-quantity" for="duration"><span id="duration-caption">Episode length</span>
+ <span><input id="duration" type="number" inputmode="numeric" required min="1" max="600" step="1" value="45"><span id="duration-unit">min</span></span></label>
+<label class="measure-quantity" for="heard"><span id="heard-caption">Already played</span>
+ <span><input id="heard" type="number" inputmode="numeric" required min="0" max="45" step="1" value="0"><span id="heard-unit">min</span></span></label>
+</div>
+<fieldset class="measure-options"><legend>Playback speed</legend><div><label><input type="radio" name="playback" value="1" checked><span>1×</span></label><label><input type="radio" name="playback" value="1.25"><span>1.25×</span></label><label><input type="radio" name="playback" value="1.5"><span>1.5×</span></label><label><input type="radio" name="playback" value="1.75"><span>1.75×</span></label><label><input type="radio" name="playback" value="2"><span>2×</span></label></div></fieldset>
+<div class="measure-pair">
+<label class="measure-quantity" for="walking-rate"><span id="walking-rate-caption">Walking speed</span>
+ <span><input id="walking-rate" type="number" inputmode="decimal" required min="0.1" max="10" step="0.1" value="2.4"><span id="walking-rate-unit">km/h</span></span></label>
+<label class="measure-quantity" for="footfall"><span id="footfall-caption">Step length</span>
+ <span><input id="footfall" type="number" inputmode="numeric" required min="10" max="150" step="1" value="60"><span id="footfall-unit">cm</span></span></label>
+</div>
+<button type="button" class="link measure-reset">Reset example</button>
+</div>
+<div class="measure-paper"><i class="spot headphones" aria-hidden="true"></i>
+<div aria-live="polite" aria-atomic="true"><p class="measure-error" hidden></p>
+<div class="measure-output">
+<p>Time left to walk</p><strong id="listening"></strong><p id="distance-walked"></p>
+<div class="measure-rule" id="breakdown"><b>Fancy two shorter walks?</b><p id="split"></p></div>
+</div></div></div></div>
+<details class="measure-help"><summary>How the listening time works</summary>
+<p>Use the minutes on the episode’s progress bar. We subtract the part you’ve played, then divide the remaining minutes by playback speed. A 45-minute episode at 1.5× leaves 30 minutes of walking if you start at the beginning.</p><p>Distance assumes you keep the same walking speed. Steps use that distance divided by your step length. Pauses and skipped introductions will change the estimate.</p></details></div>
+<aside class="beside"><h2>Alongside your walk</h2><div>
+<a href="/guides/walking-pad-podcast-routine/">How long is a podcast walk?</a>
+
+<a href="/tools/step-length/">Step length calculator</a></div></aside></main>
+<footer><div class="wrap"><div class="footlinks"><a class="brand" href="/"><img src="/mark.svg" alt="" width="92" height="68"><span>Walking Pad<br>Calculator</span></a><a href="/guides/">Walking notes</a><a href="/downloads/">Free downloads</a><a href="/#calculator">Calculator</a><a href="/privacy/">Privacy</a><a href="#top">Back to top</a></div><p class="stats-control" hidden id="statPanel">We count visits and use of tools and guides to improve the site. <span id="statStatus" role="status"></span> <button class="link" id="statChoice" type="button" hidden>Turn off statistics</button></p></div></footer></body></html>

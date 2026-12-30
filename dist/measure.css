@@ -1,0 +1,52 @@
+/* Pace, playback and step length */
+.measure-work{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:5%;border-block:1px solid var(--hair);padding-block:clamp(23px,2.75vw,37px)}
+.measure-choices{font-size:clamp(16px,1.47vw,19px);min-width:0;letter-spacing:-.018em}
+.measure-choices>*+*{margin-top:clamp(19px,1.95vw,29px)}
+.measure-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1em}
+.measure-quantity{display:flex;flex-direction:column;justify-content:space-between;font-weight:700;line-height:1.22;gap:10px}
+.measure-quantity>span+span{display:flex;align-items:center;gap:.39em;min-width:0;padding:.59em .75em;border:1px solid #b27a82;background:#fffdf8;border-radius:8px}
+.measure-quantity>span+span:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.measure-quantity input{border:0;outline:none;padding:0;background:transparent;border-radius:0;font-size:1.19em;line-height:1.26;width:100%;min-width:0;font-weight:700;font-variant-numeric:tabular-nums;appearance:textfield}
+.measure-quantity input::-webkit-inner-spin-button,.measure-quantity input::-webkit-outer-spin-button{appearance:none;margin:0}
+.measure-quantity>span>span{flex:none;white-space:nowrap;color:var(--dim);font-size:.91em;font-weight:400}
+fieldset.measure-options{border:0;padding:0;margin-inline:0;min-width:0;font-size:1em}
+.measure-options:first-child{margin-top:0}
+.measure-options legend{font-weight:700;padding:0;line-height:1.3;margin-bottom:10px}
+.measure-options>div{display:flex;gap:.4em}
+.measure-options label{position:relative;cursor:pointer;flex:1 1 0}
+.measure-options input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.measure-options label span{min-height:46px;height:100%;display:flex;align-items:center;justify-content:center;line-height:1.2;text-align:center;font-size:.96em;font-weight:700;border:1px solid #aa4662;border-radius:12px;padding:.48em .1em}
+.measure-options label:hover span{background:var(--quiet)}
+.measure-options input:checked+span{background:var(--accent);color:#fff;border-color:var(--accent)}
+.measure-options input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
+#method-hint{color:var(--dim);text-wrap:pretty;line-height:1.45}
+.measure-reset{display:block;color:var(--dim);font-size:16px}
+.measure-paper{text-align:center;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;background:var(--pink);padding:18px clamp(17px,2.5vw,34px) 24px;border-radius:51% 49% 50% 50%/5% 4% 5% 4%;font-size:clamp(17px,1.55vw,20px);letter-spacing:-.022em}
+.measure-paper .spot{width:clamp(80px,8.1vw,110px);flex:none;margin:-6px auto -3px}
+.measure-paper>div{width:100%}
+.measure-paper p{line-height:1.37;text-wrap:balance}
+.measure-output strong{display:block;color:var(--ink);font:700 clamp(37px,4vw,56px)/1.08 var(--display);letter-spacing:-.046em;margin:.13em 0 .2em;text-wrap:balance}
+.measure-rule{border-top:1px solid #c89094;font-size:.91em;padding-top:.89em;margin-top:1.05em;line-height:1.36}
+.measure-rule p{margin-top:.28em}
+.measure-rule a{display:inline-block;color:#8b0b3c;font-size:1em;margin-top:.5em}
+.measure-help{margin-top:1.35em;color:var(--dim);font-size:clamp(16px,1.38vw,18px)}
+.measure-help summary{display:list-item;width:fit-content;font-weight:700}
+.measure-help p{margin:.78em 0 0;max-width:67ch}
+@media(max-width:760px){
+ .measure-work{display:flex;flex-direction:column;gap:24px}
+ .measure-choices,.measure-paper{width:100%}
+ .measure-paper{display:block;position:relative;text-align:left;padding:24px 5% 26px}
+ .measure-paper .spot{position:absolute;right:3%;top:16px;width:21%;max-width:80px}
+ .measure-output>p:first-child,.measure-output strong,.measure-error{max-width:75%}
+ .measure-output strong{font-size:clamp(31px,7.8vw,41px);text-wrap:pretty}
+ .measure-paper p{text-wrap:pretty}
+ .measure-rule{font-size:1em}
+ .measure-pair{gap:12px}
+ .measure-quantity>span+span{padding:.59em .58em}
+}
+@media(max-width:365px){
+ .measure-options>div{gap:4px;font-size:.94em}
+ .measure-quantity>span+span{padding:.59em .42em}
+ .measure-quantity>span>span{font-size:.84em}
+ .measure-quantity input{font-size:1.04em}
+}

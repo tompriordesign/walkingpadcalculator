@@ -85,8 +85,9 @@
  document.addEventListener('click',click);
  document.addEventListener('auxclick',click);
  document.addEventListener('input',event=>{
-  if(!event.isTrusted||disabled||!event.target.matches('#callSpeed,#callLength,#calculator input[data-key],#calculator input[data-num],#timer input'))return;
+  if(!event.isTrusted||disabled||!event.target.matches('#callSpeed,#callLength,#calculator input[data-key],#calculator input[data-num],#timer input,[data-calculation] input'))return;
   if(event.target.value===''||!event.target.validity.valid)return;
+  if(event.target.closest('[data-calculation]')&&document.querySelector('[data-calculation] input:invalid'))return;
   if(event.target.closest('#timer')&&document.querySelector('#timer input:invalid'))return;
   firstUse();
  });

@@ -1,0 +1,45 @@
+/* The walking tools directory */
+.tool-index .shelf-intro{align-items:center;gap:4%}
+.kit{mix-blend-mode:multiply}
+.tool-index .kit{width:36%;max-width:404px;margin:-1.7% 1.5% -.4% 0}
+.tool-list,.sums ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0;margin:0;column-gap:5%}
+.tool-list li{border-top:1px solid var(--hair);display:flex}
+.tool-list a{display:grid;grid-template-columns:minmax(0,25%) 1fr;gap:5%;width:100%;align-items:center;padding:clamp(23px,3.2vw,48px) 0}
+.tool-list h2{font-size:clamp(24px,2.22vw,33px);letter-spacing:-.037em;line-height:1.15;text-wrap:pretty}
+.tool-list h2 span{font:400 .88em var(--type);color:var(--accent)}
+.tool-list .spot{width:100%}
+.tool-list p,.sums li span{margin-top:.48em;color:var(--dim);font-size:clamp(16px,1.35vw,19px);letter-spacing:-.016em;line-height:1.44;text-wrap:pretty}
+.tool-list a:is(:hover,:focus-visible) h2,.sums a:is(:hover,:focus-visible) strong{color:var(--accent);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+@media (prefers-reduced-motion:no-preference){
+ .tool-list .spot{transition:transform .23s ease}.tool-list a:hover .spot{transform:rotate(-3deg) translateY(-4px)}
+}
+.sums{padding-top:clamp(28px,3.9vw,55px);border-top:1px solid var(--hair)}
+.sums h2{font-size:clamp(32px,3.15vw,44px);margin-bottom:.3em}
+.sums li a{display:block;padding:1em 0}
+.sums strong{display:block;font-size:clamp(19px,1.62vw,23px);letter-spacing:-.02em;color:var(--accent);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.sums li span{display:block;margin-top:4px}
+
+/* Shared page frame */
+.tool-page{max-width:1000px;padding-block:clamp(23px,3.4vw,50px) clamp(56px,5vw,83px)}
+.tool-page .tool-lead{margin-bottom:clamp(24px,2.9vw,44px)}
+.tool-lead .link{font-weight:700;color:var(--dim);font-size:1rem}
+.tool-lead h1{font-size:clamp(42px,5vw,68px);margin:clamp(18px,2vw,31px) 0 0 -.04em;text-wrap:balance}
+.tool-lead p{font-size:clamp(18px,1.64vw,22px);line-height:1.45;max-width:37em;margin-top:.72em;letter-spacing:-.02em;text-wrap:pretty}
+.tool-surface{min-width:0}
+.beside{margin-top:clamp(36px,4vw,68px)}
+.beside h2{font-size:clamp(26px,2.44vw,34px);letter-spacing:-.036em}
+.beside div{display:flex;flex-wrap:wrap;gap:.7em 1.7em;font-size:clamp(16px,1.35vw,18px);margin-top:1.05em}
+.beside a,.measure-help a{color:var(--accent);font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.beside a:hover,.measure-help a:hover{color:var(--ink);text-decoration-thickness:2px}
+@media(max-width:760px){
+ .tool-index .shelf-intro{display:flex;flex-direction:column-reverse;align-items:start;gap:.7em}
+ .tool-index .kit{max-width:260px;width:63%;align-self:center;margin:-.9em 0 0}
+ .tool-list,.sums ul{display:block}
+ .tool-list a{grid-template-columns:23% 1fr;gap:5.5%}
+ .tool-list h2{font-size:clamp(21px,5.7vw,27px)}
+ .sums li a{padding:.7em 0}
+ .tool-page .tool-lead h1{font-size:clamp(36px,9.5vw,52px)}
+ .tool-lead .link{font-size:.95rem}
+ .beside div{flex-direction:column;gap:.95em;line-height:1.38}
+}
+@media print{.beside,.tool-lead .link{display:none}.tool-page{padding-block:0}}

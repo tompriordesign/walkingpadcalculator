@@ -435,6 +435,17 @@ $('whichPad').addEventListener('change',e=>{currentPad=pad(e.target.value);drawP
 $('whichPad').innerHTML=pads.map(p=>'<option value="'+p.id+'">'+full(p)+'</option>').join('');
 drawPad();
 
+// Accept a single, explicitly requested result. Keep it out of URLs and analytics.
+if(typeof window!=='undefined'){
+ try{
+  const value=sessionStorage.getItem('wpc-next-step');
+  if(value!==null){
+   sessionStorage.removeItem('wpc-next-step');
+   const cm=Number(value);
+   if(window.location.hash==='#steps'&&Number.isInteger(cm)&&cm>=30&&cm<=100)v.step=cm;
+  }
+ }catch{/* The ordinary calculator works even when browser storage is disabled. */}
+}
 renderControls();renderCards();
 
 function activateTool(hash){
