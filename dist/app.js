@@ -121,7 +121,7 @@ function updateCall(steps){
   if(field.style)field.style.setProperty('--pct',100*(v[key]-Number(field.min))/(Number(field.max)-Number(field.min))+'%');
   $(label).textContent=controls[key][4](v[key]);
  }
- $('stepNote').hidden=mode!=='steps';
+ $('stepNote').hidden=$('timeNote').hidden=mode!=='steps';
  $('shareWalk').hidden=mode!=='steps'||!v.minutes;
 }
 for(const [id,key] of [['callSpeed','speed'],['callLength','step']]){
@@ -341,7 +341,6 @@ document.addEventListener('click',e=>{
   case 'print':document.body.classList.remove('print-sheet');window.print();break;
   case 'math':math();break;
   case 'method':method();break;
-  case 'privacy':show('Privacy','Your answers stay in this tab','<p>We use your answers in this browser tab to run the calculator and finder. We don’t save them to an account, add them to a URL or send them to sellers. Reloading the page resets the tool.</p><p>The page includes its own drawings and typefaces. The hosting provider handles page requests. Manufacturer sites have their own privacy policies.</p>');break;
   case 'model':case 'match':detail(pad(id),key==='match');break;
   case 'pick':if(chosen.has(id))chosen.delete(id);else chosen.add(id);modal.close();renderCards();break;
   case 'clear':chosen.clear();renderCards();break;
